@@ -1224,7 +1224,7 @@
         <div id="settings-panel-system" class="hidden space-y-4">
           <div class="p-3.5 rounded-xl bg-serf-bg border border-serf-border space-y-2">
             <label class="block text-xs font-bold text-serf-ink">API Key de Gemini (Opcional para hosting externo)</label>
-            <p class="text-[11px] text-serf-muted">En este entorno funciona automáticamente. Si subís la web a tu hosting propio (Vercel/Netlify), podés pegar acá tu clave gratuita de Google AI Studio para habilitar la búsqueda de precios con IA.</p>
+            <p class="text-[11px] text-serf-muted">En este entorno funciona automáticamente. Si subís la web a tu hosting propio (Vercel/Netlify), podés pegar acá tu clave de Google AI Studio (la búsqueda requiere facturación activada) para habilitar la búsqueda de precios con IA.</p>
             <div class="flex gap-2">
               <input id="settings-gemini-key" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-1.5 text-xs border border-serf-border rounded-lg bg-white" />
               <button type="button" onclick="saveGeminiApiKey()" class="px-3 py-1.5 rounded-lg bg-serf-green text-white text-xs font-bold">Guardar Key</button>
@@ -2211,7 +2211,7 @@
     // ==================== COTIZACIÓN DE REPUESTOS EN URUGUAY CON IA (GEMINI + GOOGLE SEARCH) ====================
     async function queryUruguayPartPriceWithGemini(partName, vehicleInfo) {
       const apiKey = store.geminiApiKey || '';
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
       const systemPrompt = `Eres un tasador y jefe de repuestos automotrices en Montevideo, Uruguay (Taller SERF Ltda.). 
 Busca precios actuales en el mercado de Uruguay (Mercado Libre Uruguay, representantes oficiales y casas de repuestos en Montevideo/Uruguay) diferenciando entre pieza ORIGINAL (OEM / genuina) y pieza ALTERNATIVA (genérica / importada).
@@ -2240,7 +2240,7 @@ Y a partir de la tercera línea, escribe un resumen breve (2-3 líneas) indicand
           const result = await response.json();
           const candidate = result.candidates?.[0];
           const text = candidate?.content?.parts?.[0]?.text || '';
-          const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+          const attributions = candidate?.groundingMetadata?.groundingChunks || [];
           const sources = attributions
             .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
             .filter(s => s.uri && s.title)
