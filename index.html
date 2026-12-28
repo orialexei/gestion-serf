@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Generación de PDF -->
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js"></script>
 
   <script>
     tailwind.config = {
@@ -73,6 +75,14 @@
         font-size: 0.875rem;
       }
     }
+
+    /* Hoja del PDF descargado: mismo diseño en celular y en compu */
+    .hoja-pdf .text-xs { font-size: 0.75rem; }
+    .hoja-pdf .text-sm { font-size: 0.875rem; }
+    .hoja-pdf .sm\:flex-row { flex-direction: row; }
+    .hoja-pdf .sm\:items-center { align-items: center; }
+    .hoja-pdf .sm\:text-right { text-align: right; }
+    .hoja-pdf .sm\:w-80 { width: 20rem; }
 
     /* Estilos dedicados para Impresión / Exportación PDF Oficial SERF Ltda. */
     @media print {
@@ -1100,10 +1110,19 @@
           <button
             type="button"
             onclick="window.print()"
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-extrabold shadow-sm cursor-pointer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold cursor-pointer"
           >
             <i data-lucide="printer" class="w-4 h-4"></i>
-            <span>Imprimir / Guardar PDF</span>
+            <span>Imprimir</span>
+          </button>
+          <button
+            type="button"
+            id="btn-save-pdf"
+            onclick="downloadPdf()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-extrabold shadow-sm cursor-pointer"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Guardar PDF</span>
           </button>
           <button
             type="button"
@@ -2594,6 +2613,54 @@ Y a partir de la tercera línea, escribe un resumen breve (2-3 líneas) indicand
       lucide.createIcons();
     }
 
+    async function downloadPdf() {
+      const doc = currentPreviewDoc;
+      if (!doc) return;
+      if (!window.html2pdf) {
+        showToast('No se pudo cargar el generador de PDF. Usá Imprimir.');
+        return;
+      }
+      const btn = document.getElementById('btn-save-pdf');
+      btn.disabled = true;
+      showToast('Generando PDF...');
+      const tipo = doc.kind === 'trabajo' ? 'Orden' : 'Presupuesto';
+      const nombre = `SERF_${tipo}_${doc.number}_${doc.plate || ''}`.replace(/[^\w-]+/g, '_').replace(/_+$/, '');
+      // Copia de la hoja con ancho fijo de A4, sin borde ni sombra
+      const hoja = document.getElementById('print-document-sheet').cloneNode(true);
+      hoja.removeAttribute('id');
+      hoja.className = 'hoja-pdf bg-white text-black text-[12px] leading-snug';
+      hoja.style.cssText = 'width:734px;padding:4px;';
+      // Los bloques cortos no se parten entre dos páginas
+      Array.from(hoja.children).forEach(el => {
+        if (el.querySelectorAll('tr').length <= 15) el.classList.add('pdf-bloque');
+      });
+      // Corrige el texto corrido hacia abajo al capturar con Tailwind
+      const ajuste = document.createElement('style');
+      ajuste.textContent = 'img{display:inline-block !important}';
+      document.head.appendChild(ajuste);
+      try {
+        await html2pdf().set({
+          margin: 8,
+          filename: nombre + '.pdf',
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            scrollY: 0,
+            windowWidth: 1024
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.pdf-bloque'] }
+        }).from(hoja).save();
+      } catch (e) {
+        console.error(e);
+        showToast('No se pudo generar el PDF. Usá Imprimir.');
+      } finally {
+        ajuste.remove();
+        btn.disabled = false;
+      }
+    }
+
     function closePrintPreview() {
       const wrap = document.getElementById('print-modal-wrapper');
       wrap.classList.add('hidden');
@@ -2824,7 +2891,7 @@ Y a partir de la tercera línea, escribe un resumen breve (2-3 líneas) indicand
           </div>
 
           <div class="text-left sm:text-right">
-            <div class="inline-block bg-[#054225] text-white font-extrabold text-sm px-3 py-1 rounded">
+            <div class="inline-block whitespace-nowrap bg-[#054225] text-white font-extrabold text-sm px-3 py-1 rounded">
               ${docTitle} N.º ${doc.number}
             </div>
             <div class="text-xs font-semibold text-gray-700 mt-1">Fecha: ${doc.date}</div>
