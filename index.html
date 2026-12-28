@@ -1,0 +1,3534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SERF Ltda. — Gestión Interna | Taller Integral Automotriz</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            serf: {
+              green: '#054225',
+              greenDark: '#032D19',
+              greenLight: '#0C5C36',
+              gold: '#F2B51D',
+              goldHover: '#D99E0D',
+              bg: '#F6F7F6',
+              border: '#E2E7E4',
+              ink: '#111B15',
+              muted: '#5C6961'
+            }
+          },
+          fontFamily: {
+            sans: ['"Public Sans"', 'sans-serif'],
+            display: ['"Big Shoulders Display"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #F6F7F6;
+      color: #111B15;
+    }
+    .kpi-num {
+      font-family: 'Big Shoulders Display', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F7F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD3CE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9BA8A0;
+    }
+
+    /* Mejoras táctiles para uso cómodo en celular */
+    @media (max-width: 1023px) {
+      input, select, button {
+        font-size: 16px;
+      }
+      .text-xs, .text-sm {
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Estilos dedicados para Impresión / Exportación PDF Oficial SERF Ltda. */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #print-modal-wrapper,
+      #print-document-sheet,
+      #print-document-sheet * {
+        visibility: visible !important;
+      }
+      #print-modal-wrapper {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #print-toolbar,
+      #mobile-bottom-nav,
+      .no-print {
+        display: none !important;
+      }
+      #print-document-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 10mm 12mm !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-serf-gold/30 selection:text-serf-ink">
+
+  <!-- Backdrop móvil -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <div id="app-shell" class="min-h-screen flex">
+    <!-- ==================== BARRA LATERAL ==================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-68 max-w-[272px] shrink-0 bg-serf-green text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
+      
+      <!-- Encabezado con Logotipo Oficial SERF Ltda. -->
+      <div class="p-4 pb-3.5 border-b border-white/10">
+        <div class="flex items-start justify-between gap-2">
+          <div class="w-full bg-white rounded-2xl p-2 shadow-md border-2 border-serf-gold/80 flex items-center justify-center relative group">
+            <div id="sidebar-logo-container" class="w-full flex items-center justify-center">
+              <!-- Logo SVG oficial SERF Ltda. (Desde 1979) -->
+            </div>
+            <button
+              onclick="openSettingsModal('logo')"
+              title="Cambiar o subir imagen del logotipo"
+              class="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute top-1.5 right-1.5 p-1.5 rounded-lg bg-serf-green/90 text-white hover:bg-serf-green text-xs shadow-sm"
+            >
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 shrink-0" aria-label="Cerrar menú">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mt-2.5 flex items-center justify-center">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-white/85 bg-white/10 px-3 py-0.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-serf-gold"></span>
+            Taller Integral • BSE N.º 6062
+          </span>
+        </div>
+      </div>
+
+      <!-- Menú de Navegación -->
+      <nav class="flex-1 px-3.5 py-4 space-y-1.5 overflow-y-auto" aria-label="Navegación principal">
+        <button data-nav="resumen" onclick="switchTab('resumen')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span>Resumen</span>
+          </span>
+        </button>
+
+        <button data-nav="consultas" onclick="switchTab('consultas')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0"></i>
+            <span>Consultas</span>
+          </span>
+          <span id="badge-consultas" class="text-[11px] font-bold bg-white/15 text-white px-2 py-0.5 rounded-full">3</span>
+        </button>
+
+        <button data-nav="presupuestos" onclick="switchTab('presupuestos')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-white/12 text-serf-gold border border-serf-gold/25 shadow-xs transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0 text-serf-gold"></i>
+            <span>Presupuestos</span>
+          </span>
+          <span id="badge-presupuestos" class="text-[11px] font-bold bg-serf-gold text-serf-ink px-2 py-0.5 rounded-full">2</span>
+        </button>
+
+        <button data-nav="trabajos" onclick="switchTab('trabajos')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i>
+            <span>Trabajos (Órdenes)</span>
+          </span>
+          <span id="badge-trabajos" class="text-[11px] font-bold bg-white/15 text-white px-2 py-0.5 rounded-full">1</span>
+        </button>
+
+        <button data-nav="stock" onclick="switchTab('stock')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
+            <span>Stock de Repuestos</span>
+          </span>
+          <span id="badge-stock" class="text-[11px] font-bold bg-rose-500 text-white px-2 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button data-nav="clientes" onclick="switchTab('clientes')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span>Clientes y Seguros</span>
+          </span>
+        </button>
+
+        <button data-nav="finanzas" onclick="switchTab('finanzas')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all">
+          <span class="flex items-center gap-3">
+            <i data-lucide="circle-dollar-sign" class="w-4 h-4 shrink-0"></i>
+            <span>Finanzas</span>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Selector y Perfil de Usuario Activo -->
+      <div class="p-3.5 border-t border-white/10 bg-serf-greenDark/60">
+        <div class="flex items-center justify-between gap-2">
+          <button
+            onclick="openSettingsModal('profile')"
+            title="Cambiar usuario activo o editar perfil"
+            class="flex items-center gap-3 min-w-0 flex-1 text-left p-1.5 rounded-xl hover:bg-white/10 transition-colors group"
+          >
+            <div id="sidebar-user-avatar" class="w-10 h-10 rounded-full bg-serf-gold text-serf-ink font-extrabold flex items-center justify-center shrink-0 ring-2 ring-white/25 text-sm">
+              GO
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <p id="sidebar-user-name" class="text-sm font-semibold text-white truncate">Guillermo Oribe</p>
+                <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-white/50 group-hover:text-serf-gold shrink-0"></i>
+              </div>
+              <p id="sidebar-user-role" class="text-xs text-white/70 truncate">Dirección Técnica</p>
+            </div>
+          </button>
+
+          <button
+            onclick="openSettingsModal('system')"
+            title="Configuración y Respaldo"
+            class="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+          >
+            <i data-lucide="settings" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+      
+      <!-- Barra Superior -->
+      <header class="sticky top-0 z-20 bg-serf-bg/95 backdrop-blur-md border-b border-serf-border px-3.5 sm:px-7 py-3 sm:py-4">
+        <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
+          <div class="flex items-center justify-between sm:justify-start gap-3">
+            <div class="flex items-center gap-2.5">
+              <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-white border border-serf-border text-serf-ink hover:bg-gray-50 shadow-2xs" aria-label="Abrir menú">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+              </button>
+              <div>
+                <h1 id="header-title" class="text-xl sm:text-[26px] font-bold tracking-tight text-serf-ink leading-tight">Presupuestos</h1>
+                <p id="header-breadcrumb" class="text-[11px] sm:text-xs text-serf-muted font-medium mt-0.5">Talleres SERF Ltda. / Presupuestos</p>
+              </div>
+            </div>
+
+            <button
+              onclick="openSettingsModal('profile')"
+              class="sm:hidden inline-flex items-center gap-1.5 px-2.5 py-2 bg-white border border-serf-border rounded-xl text-xs font-semibold text-serf-ink"
+              title="Cambiar usuario activo"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="header-user-badge-mobile">Guillermo</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
+            <button
+              onclick="openDocEditor('presupuesto', null)"
+              class="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-serf-gold hover:bg-serf-goldHover active:scale-[0.99] text-serf-ink text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl shadow-xs transition-all cursor-pointer"
+            >
+              <i data-lucide="file-plus-2" class="w-4 h-4 stroke-[2.5] shrink-0"></i>
+              <span>+ Presupuesto</span>
+            </button>
+
+            <button
+              onclick="openDocEditor('trabajo', null)"
+              class="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-serf-green hover:bg-serf-greenLight text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl shadow-2xs transition-all cursor-pointer"
+            >
+              <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i>
+              <span>+ Orden Trabajo</span>
+            </button>
+
+            <button
+              onclick="openSettingsModal('profile')"
+              class="hidden sm:inline-flex items-center gap-2 px-3 py-2 bg-white border border-serf-border hover:bg-gray-50 rounded-xl text-xs font-semibold text-serf-ink transition-all cursor-pointer"
+              title="Cambiar usuario activo"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="header-user-badge">Guillermo O.</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== VISTAS DINÁMICAS ==================== -->
+      <main class="flex-1 px-4 sm:px-7 py-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- ==================== 1. VISTA PRESUPUESTOS (LISTA + EDITOR DETALLADO) ==================== -->
+        <section id="view-presupuestos" class="space-y-6">
+          
+          <!-- Listado de Presupuestos -->
+          <div id="presupuestos-list-panel" class="bg-white border border-serf-border rounded-2xl shadow-2xs overflow-hidden">
+            <div class="p-5 sm:px-6 border-b border-serf-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-serf-ink">Presupuestos del Taller y Aseguradoras</h2>
+                <p class="text-xs text-serf-muted mt-0.5">Abrí cualquier presupuesto para editar repuestos, chapa, pintura o exportar PDF con/sin precios e IVA</p>
+              </div>
+              <div class="relative sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-serf-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  oninput="filterDocs('presupuesto', this.value)"
+                  placeholder="Buscar matrícula, siniestro, cliente..."
+                  class="w-full pl-9 pr-3 py-2 text-xs border border-serf-border rounded-xl focus:outline-none focus:border-serf-green"
+                />
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                  <tr>
+                    <th class="py-3.5 px-5">N.º / Fecha</th>
+                    <th class="py-3.5 px-4">Vehículo / Matrícula</th>
+                    <th class="py-3.5 px-4">Asegurado / Aseguradora</th>
+                    <th class="py-3.5 px-4 text-center">Ítems y Horas</th>
+                    <th class="py-3.5 px-4 text-right">Total Neto</th>
+                    <th class="py-3.5 px-4">Estado</th>
+                    <th class="py-3.5 px-5 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="presupuestos-table-body" class="divide-y divide-serf-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- EDITOR DETALLADO DE PRESUPUESTO / ORDEN DE TRABAJO (OCULTO HASTA ABRIR/CREAR) -->
+          <div id="doc-editor-panel" class="hidden space-y-5">
+            <!-- Barra de acciones del Editor -->
+            <div class="bg-white border border-serf-border rounded-2xl p-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
+              <div class="flex items-center gap-3">
+                <button onclick="closeDocEditor()" class="p-2 rounded-xl border border-serf-border hover:bg-gray-50 text-serf-ink" title="Volver al listado">
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </button>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span id="editor-doc-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-serf-green text-white">PRESUPUESTO</span>
+                    <h2 id="editor-doc-heading" class="text-lg font-bold text-serf-ink">Presupuesto N.º 1</h2>
+                  </div>
+                  <p class="text-xs text-serf-muted mt-0.5">Todos los cambios en repuestos, horas de chapa y pintura calculan los totales automáticamente</p>
+                </div>
+              </div>
+
+              <!-- Controles de Exportación (Con/Sin Precios, Con/Sin IVA) y Guardado -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-serf-border bg-serf-bg cursor-pointer select-none text-xs font-semibold text-serf-ink">
+                  <input id="opt-include-prices" type="checkbox" checked onchange="syncExportPrefs()" class="w-4 h-4 accent-serf-green rounded" />
+                  <span>Incluir Precios</span>
+                </label>
+
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-serf-border bg-serf-bg cursor-pointer select-none text-xs font-semibold text-serf-ink">
+                  <input id="opt-include-iva" type="checkbox" checked onchange="syncExportPrefs()" class="w-4 h-4 accent-serf-green rounded" />
+                  <span>Incluir IVA (<span id="opt-iva-label">22</span>%)</span>
+                </label>
+
+                <button
+                  type="button"
+                  onclick="openPrintPreviewFromEditor()"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold shadow-2xs cursor-pointer"
+                >
+                  <i data-lucide="printer" class="w-4 h-4"></i>
+                  <span>Vista Previa / Exportar PDF</span>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="saveCurrentDoc()"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-serf-green hover:bg-serf-greenLight text-white text-xs font-bold shadow-2xs cursor-pointer"
+                >
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Guardar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bloque 1: Datos Generales, Siniestro y Vehículo -->
+            <div class="bg-white border border-serf-border rounded-2xl p-5 sm:p-6 shadow-2xs space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 pb-4 border-b border-serf-border">
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-serf-muted mb-1">N.º Documento</label>
+                  <input id="ed-number" type="text" class="w-full px-3 py-2 text-sm font-bold border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-serf-muted mb-1">Fecha Emisión</label>
+                  <input id="ed-date" type="text" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-serf-muted mb-1">Estado</label>
+                  <select id="ed-status" class="w-full px-3 py-2 text-sm font-semibold border border-serf-border rounded-xl bg-white focus:outline-none focus:border-serf-green">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Aprobado">Aprobado</option>
+                    <option value="En Taller">En Taller</option>
+                    <option value="Finalizado">Finalizado</option>
+                    <option value="Facturado">Facturado</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-serf-muted mb-1">Tasa IVA (%)</label>
+                  <input id="ed-iva-rate" type="number" min="0" max="50" value="22" oninput="recalcEditorTotals()" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                </div>
+              </div>
+
+              <!-- Datos del Siniestro -->
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-serf-green mb-3 flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                  <span>Datos del Siniestro</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Aseguradora / Particular</label>
+                    <input id="ed-insurer" list="insurers-datalist" type="text" placeholder="Ej: SANCOR, BSE, Porto, Particular" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                    <datalist id="insurers-datalist">
+                      <option value="BSE (Banco de Seguros del Estado)"></option>
+                      <option value="SANCOR"></option>
+                      <option value="PORTO SEGURO"></option>
+                      <option value="SURA"></option>
+                      <option value="MAPFRE"></option>
+                      <option value="HDI SEGUROS"></option>
+                      <option value="PARTICULAR"></option>
+                    </datalist>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">N.º de Siniestro</label>
+                    <input id="ed-claim-num" type="text" placeholder="Ej: 200209285" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Asegurado / Cliente</label>
+                    <input id="ed-insured-name" type="text" placeholder="Nombre completo del titular" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Datos del Vehículo -->
+              <div class="pt-3 border-t border-serf-border">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-serf-green mb-3 flex items-center gap-2">
+                  <i data-lucide="car" class="w-4 h-4"></i>
+                  <span>Datos del Vehículo</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Vehículo (Marca / Modelo / Año)</label>
+                    <input id="ed-vehicle" type="text" placeholder="Ej: Suzuki Swift Sport 2025" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Matrícula</label>
+                    <input id="ed-plate" type="text" placeholder="Ej: SCP 7218" class="w-full px-3 py-2 text-sm font-semibold uppercase border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Kilometraje</label>
+                    <input id="ed-km" type="text" placeholder="Ej: 12.450 km" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">N.º de Chasis</label>
+                    <input id="ed-chassis" type="text" placeholder="VIN / Chasis" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">N.º de Póliza</label>
+                    <input id="ed-policy" type="text" placeholder="N.º Póliza" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Fecha Siniestro</label>
+                    <input id="ed-claim-date" type="text" placeholder="DD/MM/AAAA" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-serf-muted mb-1">Teléfono Contacto</label>
+                    <input id="ed-phone" type="text" placeholder="Ej: 099 123 456" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl focus:outline-none focus:border-serf-green" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selector de Secciones Activas en este Documento -->
+            <div class="bg-white border border-serf-border rounded-2xl p-4 sm:px-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-serf-ink">Áreas incluidas en este documento</h3>
+                <p class="text-[11px] text-serf-muted">Activá o quitá secciones según el trabajo (se ocultan del editor, totales y PDF)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-serf-border bg-serf-bg cursor-pointer select-none text-xs font-bold text-serf-ink">
+                  <input id="sec-toggle-parts" type="checkbox" checked onchange="toggleDocSection('parts', this.checked)" class="w-4 h-4 accent-serf-green rounded" />
+                  <span>Repuestos</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-serf-border bg-serf-bg cursor-pointer select-none text-xs font-bold text-serf-ink">
+                  <input id="sec-toggle-mecanica" type="checkbox" checked onchange="toggleDocSection('mecanica', this.checked)" class="w-4 h-4 accent-serf-green rounded" />
+                  <span>Mecánica</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-serf-border bg-serf-bg cursor-pointer select-none text-xs font-bold text-serf-ink">
+                  <input id="sec-toggle-chapa" type="checkbox" checked onchange="toggleDocSection('chapa', this.checked)" class="w-4 h-4 accent-serf-green rounded" />
+                  <span>Chapa</span>
+                </label>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-serf-border bg-serf-bg cursor-pointer select-none text-xs font-bold text-serf-ink">
+                  <input id="sec-toggle-pintura" type="checkbox" checked onchange="toggleDocSection('pintura', this.checked)" class="w-4 h-4 accent-serf-green rounded" />
+                  <span>Pintura</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Bloque 2: Listado de REPUESTOS NECESARIOS -->
+            <div id="section-block-parts" class="bg-white border border-serf-border rounded-2xl p-5 sm:p-6 shadow-2xs">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+                <div>
+                  <h3 class="text-sm font-extrabold uppercase tracking-wider text-serf-ink flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-serf-green"></span>
+                    <span>Repuestos Necesarios (<span id="parts-count-badge">0</span> ítems)</span>
+                  </h3>
+                  <p class="text-xs text-serf-muted">Seleccioná desde tu Stock, buscá precios en Uruguay con IA o cargá ítems manualmente</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openStockPickerModal()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-serf-green text-serf-green hover:bg-emerald-50 text-xs font-bold cursor-pointer"
+                  >
+                    <i data-lucide="package-search" class="w-3.5 h-3.5"></i>
+                    <span>Elegir desde Stock</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deductDocPartsFromStock()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer"
+                    title="Descuenta del inventario las cantidades de los repuestos vinculados al stock"
+                  >
+                    <i data-lucide="package-minus" class="w-3.5 h-3.5"></i>
+                    <span>Descontar de Stock</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="addPartRow()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-serf-green text-white text-xs font-bold hover:bg-serf-greenLight cursor-pointer"
+                  >
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Agregar Repuesto</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                    <tr>
+                      <th class="py-2.5 px-3 w-10">#</th>
+                    <th class="py-2.5 px-3 min-w-[200px]">Descripción del Repuesto</th>
+                    <th class="py-2.5 px-3 w-24 text-center">Cant.</th>
+                    <th class="py-2.5 px-3 w-36 text-right">Precio Unit. ($U)</th>
+                    <th class="py-2.5 px-3 w-36 text-center">Cotizar IA (UY)</th>
+                    <th class="py-2.5 px-3 w-32 text-right">Subtotal ($U)</th>
+                    <th class="py-2.5 px-3 w-14 text-center">Quitar</th>
+                  </tr>
+                </thead>
+                <tbody id="ed-parts-tbody" class="divide-y divide-serf-border"></tbody>
+              </table>
+            </div>
+
+            <!-- Panel de Resultado Cotización IA Uruguay (Original vs. Alternativa) -->
+            <div id="ai-quote-result-box" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50/90 border border-serf-green/30 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-serf-green text-white text-[10px] font-bold uppercase tracking-wider">
+                      <i data-lucide="sparkles" class="w-3 h-3 text-serf-gold"></i>
+                      <span>Referencia Mercado Uruguay</span>
+                    </span>
+                    <span id="ai-quote-part-title" class="text-xs font-bold text-serf-ink"></span>
+                  </div>
+                  <p id="ai-quote-summary" class="text-xs text-serf-ink leading-relaxed"></p>
+                  <div id="ai-quote-sources" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+                <button type="button" onclick="closeAiQuoteBox()" class="p-1.5 rounded-lg text-serf-muted hover:text-serf-ink hover:bg-white/60" title="Cerrar sugerencia">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="bg-white border border-serf-green/30 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase text-serf-green">Pieza Original / OEM</div>
+                    <div id="ai-quote-original-price" class="kpi-num text-2xl font-extrabold text-serf-ink">$ 0</div>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-apply-original"
+                    onclick="applyAiSuggestedPrice('original')"
+                    class="px-3.5 py-2 rounded-xl bg-serf-green hover:bg-serf-greenLight text-white text-xs font-bold cursor-pointer"
+                  >
+                    Aplicar Original
+                  </button>
+                </div>
+
+                <div class="bg-white border border-serf-gold/60 rounded-xl p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase text-amber-800">Pieza Alternativa</div>
+                    <div id="ai-quote-alt-price" class="kpi-num text-2xl font-extrabold text-serf-ink">$ 0</div>
+                  </div>
+                  <button
+                    type="button"
+                    id="btn-apply-alt"
+                    onclick="applyAiSuggestedPrice('alternative')"
+                    class="px-3.5 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold cursor-pointer"
+                  >
+                    Aplicar Alternativa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque 3: Trabajos de Mecánica, Chapa y Pintura -->
+          <div class="grid grid-cols-1 gap-5">
+            <!-- Trabajos de Mecánica -->
+            <div id="section-block-mecanica" class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-serf-ink flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-serf-green"></span>
+                      <span>Trabajos de Mecánica</span>
+                    </h3>
+                    <p class="text-xs text-serf-muted">Motor, suspensión, frenos, alineación</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addMecanicaRow()"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-serf-green text-white text-xs font-bold hover:bg-serf-greenLight cursor-pointer shrink-0"
+                  >
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Agregar</span>
+                  </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                      <tr>
+                        <th class="py-2 px-2">Trabajo Mecánico</th>
+                        <th class="py-2 px-2 w-32 text-right">Costo Mano de Obra</th>
+                        <th class="py-2 px-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="ed-mecanica-tbody" class="divide-y divide-serf-border"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-serf-border flex items-center justify-between text-xs">
+                <span class="font-bold text-serf-muted uppercase">Total Trabajos Mecánica:</span>
+                <span id="ed-total-mec-count" class="text-base font-extrabold text-serf-green">0 ítems</span>
+              </div>
+            </div>
+
+            <!-- Trabajos de Chapa -->
+            <div id="section-block-chapa" class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-serf-ink flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-serf-gold"></span>
+                      <span>Trabajos de Chapa</span>
+                    </h3>
+                    <p class="text-xs text-serf-muted">Bancada, enderezado y desarme</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addChapaRow()"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-serf-green text-white text-xs font-bold hover:bg-serf-greenLight cursor-pointer shrink-0"
+                  >
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Agregar</span>
+                  </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                      <tr>
+                        <th class="py-2 px-2">Trabajo / Operación</th>
+                        <th class="py-2 px-1.5 w-16 text-center">Hs</th>
+                        <th class="py-2 px-1.5 w-24 text-right">Valor/h</th>
+                        <th class="py-2 px-1.5 w-24 text-right">Subtotal</th>
+                        <th class="py-2 px-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="ed-chapa-tbody" class="divide-y divide-serf-border"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-serf-border flex items-center justify-between text-xs">
+                <span class="font-bold text-serf-muted uppercase">Total Horas de Chapa:</span>
+                <span id="ed-total-hours" class="text-base font-extrabold text-serf-green">0 hs</span>
+              </div>
+            </div>
+
+            <!-- Trabajos de Pintura -->
+            <div id="section-block-pintura" class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-serf-ink flex items-center gap-2">
+                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                      <span>Trabajos de Pintura</span>
+                    </h3>
+                    <p class="text-xs text-serf-muted">Paños, cabina y difuminados</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addPinturaRow()"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-serf-green text-white text-xs font-bold hover:bg-serf-greenLight cursor-pointer shrink-0"
+                  >
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Agregar</span>
+                  </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                      <tr>
+                        <th class="py-2 px-2">Pieza / Sector</th>
+                        <th class="py-2 px-1.5 w-28">Tipo</th>
+                        <th class="py-2 px-1.5 w-24 text-right">Importe</th>
+                        <th class="py-2 px-1 w-8"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="ed-pintura-tbody" class="divide-y divide-serf-border"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-serf-border flex items-center justify-between text-xs">
+                <span class="font-bold text-serf-muted uppercase">Total Piezas / Sectores:</span>
+                <span id="ed-total-paint-pieces" class="text-base font-extrabold text-serf-green">0 piezas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloque 4: Resumen Económico y Acciones de Flujo -->
+            <div class="bg-white border border-serf-border rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div class="space-y-2">
+                <h4 class="text-sm font-bold text-serf-ink">Acciones Rápidas del Documento</h4>
+                <p class="text-xs text-serf-muted max-w-md">Podés convertir este presupuesto en una Orden de Trabajo activa para el taller o registrar su cobro directo en Finanzas.</p>
+                <div class="flex flex-wrap gap-2.5 pt-1">
+                  <button
+                    id="btn-convert-to-job"
+                    type="button"
+                    onclick="convertCurrentBudgetToJob()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-serf-green text-serf-green hover:bg-emerald-50 text-xs font-bold"
+                  >
+                    <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                    <span>Pasar a Orden de Trabajo</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="sendCurrentDocToFinance()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-serf-border hover:bg-gray-50 text-serf-ink text-xs font-bold"
+                  >
+                    <i data-lucide="circle-dollar-sign" class="w-3.5 h-3.5 text-serf-green"></i>
+                    <span>Registrar Ingreso en Finanzas</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Totales Calculados -->
+              <div class="w-full md:w-80 bg-serf-bg border border-serf-border rounded-2xl p-4 space-y-2 text-sm">
+                <div id="sum-row-parts" class="flex justify-between text-serf-muted">
+                  <span>Subtotal Repuestos:</span>
+                  <span id="sum-parts" class="font-semibold text-serf-ink">$ 0</span>
+                </div>
+                <div id="sum-row-mecanica" class="flex justify-between text-serf-muted">
+                  <span>Subtotal Mecánica:</span>
+                  <span id="sum-mecanica" class="font-semibold text-serf-ink">$ 0</span>
+                </div>
+                <div id="sum-row-chapa" class="flex justify-between text-serf-muted">
+                  <span>Subtotal Chapa (<span id="sum-hours-inline">0</span> hs):</span>
+                  <span id="sum-chapa" class="font-semibold text-serf-ink">$ 0</span>
+                </div>
+                <div id="sum-row-pintura" class="flex justify-between text-serf-muted">
+                  <span>Subtotal Pintura:</span>
+                  <span id="sum-pintura" class="font-semibold text-serf-ink">$ 0</span>
+                </div>
+                <div class="pt-2 border-t border-serf-border flex justify-between font-bold text-serf-ink">
+                  <span>Subtotal Neto (sin IVA):</span>
+                  <span id="sum-subtotal">$ 0</span>
+                </div>
+                <div class="flex justify-between text-xs text-serf-muted">
+                  <span>IVA (<span id="sum-iva-pct">22</span>%):</span>
+                  <span id="sum-iva" class="font-semibold text-serf-ink">$ 0</span>
+                </div>
+                <div class="pt-2 border-t border-serf-border flex justify-between items-baseline">
+                  <span class="font-extrabold text-serf-green">TOTAL FINAL:</span>
+                  <span id="sum-total-iva" class="kpi-num text-3xl font-extrabold text-serf-ink">$ 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. VISTA TRABAJOS (ÓRDENES DE TRABAJO) ==================== -->
+        <section id="view-trabajos" class="hidden space-y-5">
+          <div class="bg-white border border-serf-border rounded-2xl shadow-2xs overflow-hidden">
+            <div class="p-5 sm:px-6 border-b border-serf-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-serf-ink">Órdenes de Trabajo en Taller (Mecánica, Chapa y Pintura)</h2>
+                <p class="text-xs text-serf-muted mt-0.5">Cada orden conserva el desglose completo de repuestos, horas de chapa y paños de pintura para el equipo técnico</p>
+              </div>
+              <button onclick="openDocEditor('trabajo', null)" class="px-4 py-2 rounded-xl bg-serf-green text-white text-xs font-bold hover:bg-serf-greenLight self-start">
+                + Nueva Orden de Trabajo
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                  <tr>
+                    <th class="py-3.5 px-5">Orden N.º</th>
+                    <th class="py-3.5 px-4">Vehículo / Matrícula</th>
+                    <th class="py-3.5 px-4">Cliente / Aseguradora</th>
+                    <th class="py-3.5 px-4 text-center">Horas Chapa</th>
+                    <th class="py-3.5 px-4">Estado</th>
+                    <th class="py-3.5 px-5 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="trabajos-table-body" class="divide-y divide-serf-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2B. VISTA STOCK DE REPUESTOS ==================== -->
+        <section id="view-stock" class="hidden space-y-6">
+          <!-- KPIs de Inventario -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Ítems en Catálogo</span>
+              <div id="stock-kpi-items" class="kpi-num text-4xl font-extrabold text-serf-ink mt-2">0</div>
+              <p class="text-xs text-serf-muted mt-1">Repuestos, ópticas e insumos</p>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Valorización Stock ($U)</span>
+              <div id="stock-kpi-value" class="kpi-num text-4xl font-extrabold text-serf-green mt-2">$ 0</div>
+              <p class="text-xs text-serf-muted mt-1">Calculado a costo neto en taller</p>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Alertas Stock Bajo</span>
+              <div id="stock-kpi-low" class="kpi-num text-4xl font-extrabold text-rose-600 mt-2">0</div>
+              <p class="text-xs text-serf-muted mt-1">En mínimo o sin disponibilidad</p>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Unidades Totales</span>
+              <div id="stock-kpi-units" class="kpi-num text-4xl font-extrabold text-serf-ink mt-2">0</div>
+              <p class="text-xs text-serf-muted mt-1">Piezas físicas en depósito</p>
+            </div>
+          </div>
+
+          <!-- Tabla Principal de Stock -->
+          <div class="bg-white border border-serf-border rounded-2xl shadow-2xs overflow-hidden">
+            <div class="p-5 sm:px-6 border-b border-serf-border flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-serf-ink">Inventario de Repuestos e Insumos — SERF Ltda.</h2>
+                <p class="text-xs text-serf-muted mt-0.5">Controlá existencias, cotizá referencias en Uruguay con IA y cargá directo a presupuestos</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="relative">
+                  <i data-lucide="search" class="w-4 h-4 text-serf-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                  <input
+                    id="stock-search-input"
+                    type="text"
+                    oninput="renderStockView()"
+                    placeholder="Buscar SKU, pieza, vehículo..."
+                    class="pl-9 pr-3 py-2 text-xs border border-serf-border rounded-xl focus:outline-none focus:border-serf-green w-52"
+                  />
+                </div>
+                <select id="stock-category-filter" onchange="renderStockView()" class="px-3 py-2 text-xs font-semibold border border-serf-border rounded-xl bg-white">
+                  <option value="ALL">Todas las categorías</option>
+                  <option value="Carrocería y Chapa">Carrocería y Chapa</option>
+                  <option value="Ópticas y Faros">Ópticas y Faros</option>
+                  <option value="Suspensión y Tren">Suspensión y Tren</option>
+                  <option value="Mecánica y Motor">Mecánica y Motor</option>
+                  <option value="Pintura e Insumos">Pintura e Insumos</option>
+                  <option value="low">Solo Stock Bajo / Crítico</option>
+                </select>
+                <button
+                  onclick="openStockItemModal(null)"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold cursor-pointer"
+                >
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Nuevo Repuesto en Stock</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                  <tr>
+                    <th class="py-3.5 px-5">SKU / Código</th>
+                    <th class="py-3.5 px-4">Repuesto / Compatibilidad</th>
+                    <th class="py-3.5 px-4">Categoría</th>
+                    <th class="py-3.5 px-4 text-center">Existencia</th>
+                    <th class="py-3.5 px-4 text-right">Costo ($U)</th>
+                    <th class="py-3.5 px-4 text-right">Venta Sug. ($U)</th>
+                    <th class="py-3.5 px-4">Estado</th>
+                    <th class="py-3.5 px-5 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="stock-table-body" class="divide-y divide-serf-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. VISTA RESUMEN GENERAL ==================== -->
+        <section id="view-resumen" class="hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Presupuestos Activos</span>
+              <div id="res-kpi-budgets" class="kpi-num text-4xl font-extrabold text-serf-ink mt-2">0</div>
+              <p class="text-xs text-serf-muted mt-1">Cotizaciones emitidas</p>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Órdenes en Taller</span>
+              <div id="res-kpi-jobs" class="kpi-num text-4xl font-extrabold text-serf-green mt-2">0</div>
+              <p class="text-xs text-serf-muted mt-1">Vehículos en proceso</p>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Carga Horaria Chapa</span>
+              <div id="res-kpi-hours" class="kpi-num text-4xl font-extrabold text-serf-ink mt-2">0 hs</div>
+              <p class="text-xs text-serf-muted mt-1">Horas asignadas en órdenes</p>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Balance Neto Caja</span>
+              <div id="res-kpi-balance" class="kpi-num text-4xl font-extrabold text-serf-green mt-2">$ 0</div>
+              <p class="text-xs text-serf-muted mt-1">Resultado operativo</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-serf-border rounded-2xl p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-serf-ink">Talleres SERF Ltda. — Operativa Diaria</h2>
+              <p class="text-xs text-serf-muted mt-1">Marcelino Bertheloth 1610/12 • Taller de apoyo BSE N.º 6062 y aseguradoras privadas.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="openDocEditor('presupuesto', null)" class="px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold">+ Nuevo Presupuesto</button>
+              <button onclick="switchTab('stock')" class="px-4 py-2 rounded-xl border border-serf-border hover:bg-gray-50 text-serf-ink text-xs font-bold">Revisar Stock</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. VISTA CONSULTAS Y PERITAJES ==================== -->
+        <section id="view-consultas" class="hidden space-y-5">
+          <div class="bg-white border border-serf-border rounded-2xl shadow-2xs overflow-hidden">
+            <div class="p-5 sm:px-6 border-b border-serf-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-serf-ink">Consultas y Peritajes Pendientes</h2>
+                <p class="text-xs text-serf-muted mt-0.5">Convertí cualquier consulta en un presupuesto detallado con un clic</p>
+              </div>
+              <button onclick="openConsultaModal()" class="px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold self-start">
+                + Registrar Consulta
+              </button>
+            </div>
+            <div id="consultas-list" class="px-5 sm:px-6 divide-y divide-serf-border"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. VISTA CLIENTES Y ASEGURADORAS ==================== -->
+        <section id="view-clientes" class="hidden space-y-5">
+          <div class="bg-white border border-serf-border rounded-2xl p-5 sm:p-6 shadow-2xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-serf-ink">Clientes, Flotas y Compañías Aseguradoras</h2>
+                <p class="text-xs text-serf-muted mt-0.5">Directorio de aseguradoras en convenio y titulares particulares</p>
+              </div>
+              <button onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-serf-green hover:bg-serf-greenLight text-white text-xs font-bold self-start">
+                + Nuevo Cliente / Aseguradora
+              </button>
+            </div>
+            <div id="clientes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. VISTA FINANZAS ==================== -->
+        <section id="view-finanzas" class="hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Ingresos Registrados</span>
+              <div id="kpi-ingresos" class="kpi-num text-4xl font-extrabold text-serf-green mt-2">$ 0</div>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Gastos e Insumos</span>
+              <div id="kpi-gastos" class="kpi-num text-4xl font-extrabold text-rose-600 mt-2">$ 0</div>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Balance Neto</span>
+              <div id="kpi-balance" class="kpi-num text-4xl font-extrabold text-serf-ink mt-2">$ 0</div>
+            </div>
+            <div class="bg-white border border-serf-border rounded-2xl p-5 shadow-2xs">
+              <span class="text-xs font-bold uppercase text-serf-muted">Pendiente de Cobro</span>
+              <div id="kpi-pendiente" class="kpi-num text-4xl font-extrabold text-amber-600 mt-2">$ 0</div>
+              <p id="kpi-pendiente-count" class="text-xs text-serf-muted mt-1">0 pendiente(s) de cobro</p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-serf-border rounded-2xl shadow-2xs overflow-hidden">
+            <div class="p-5 sm:px-6 border-b border-serf-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold text-serf-ink">Movimientos de Caja y Facturación</h2>
+                <p class="text-xs text-serf-muted mt-0.5">Hacé clic en el estado para alternar entre Completado, Pendiente y Procesado</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="exportFinanceCSV()" class="px-3.5 py-2 rounded-xl border border-serf-border hover:bg-gray-50 text-xs font-bold text-serf-ink">
+                  Exportar CSV
+                </button>
+                <button onclick="openMovementModal()" class="px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold">
+                  + Nuevo Movimiento
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-serf-bg text-[11px] font-bold uppercase tracking-wider text-serf-muted border-b border-serf-border">
+                  <tr>
+                    <th class="py-3.5 px-6">Fecha</th>
+                    <th class="py-3.5 px-4">Concepto</th>
+                    <th class="py-3.5 px-4">Categoría</th>
+                    <th class="py-3.5 px-4">Estado</th>
+                    <th class="py-3.5 px-4 text-right">Monto</th>
+                    <th class="py-3.5 px-6 text-right">Quitar</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-tbody" class="divide-y divide-serf-border"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== BARRA DE NAVEGACIÓN INFERIOR PARA CELULAR ==================== -->
+  <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-serf-green text-white border-t border-white/15 px-1.5 py-1.5 flex items-center justify-around shadow-2xl" aria-label="Navegación rápida móvil">
+    <button data-mnav="presupuestos" onclick="switchTab('presupuestos')" class="mnav-item flex flex-col items-center justify-center py-1 px-2 rounded-xl text-serf-gold font-bold text-[11px] min-w-[60px]">
+      <i data-lucide="file-spreadsheet" class="w-4 h-4 mb-0.5"></i>
+      <span>Presup.</span>
+    </button>
+    <button data-mnav="trabajos" onclick="switchTab('trabajos')" class="mnav-item flex flex-col items-center justify-center py-1 px-2 rounded-xl text-white/80 font-medium text-[11px] min-w-[60px]">
+      <i data-lucide="wrench" class="w-4 h-4 mb-0.5"></i>
+      <span>Órdenes</span>
+    </button>
+    <button data-mnav="stock" onclick="switchTab('stock')" class="mnav-item flex flex-col items-center justify-center py-1 px-2 rounded-xl text-white/80 font-medium text-[11px] min-w-[60px]">
+      <i data-lucide="package" class="w-4 h-4 mb-0.5"></i>
+      <span>Stock</span>
+    </button>
+    <button data-mnav="finanzas" onclick="switchTab('finanzas')" class="mnav-item flex flex-col items-center justify-center py-1 px-2 rounded-xl text-white/80 font-medium text-[11px] min-w-[60px]">
+      <i data-lucide="circle-dollar-sign" class="w-4 h-4 mb-0.5"></i>
+      <span>Caja</span>
+    </button>
+    <button onclick="toggleMobileSidebar(true)" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-white/80 font-medium text-[11px] min-w-[60px]">
+      <i data-lucide="menu" class="w-4 h-4 mb-0.5"></i>
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL VISTA PREVIA / IMPRESIÓN PDF OFICIAL SERF LTDA. ==================== -->
+  <div id="print-modal-wrapper" class="fixed inset-0 z-50 hidden items-start justify-center p-2 sm:p-6 bg-black/65 backdrop-blur-xs overflow-y-auto">
+    <div class="w-full max-w-[860px] my-auto space-y-3">
+      
+      <!-- Barra de Controles antes de Imprimir / Guardar PDF -->
+      <div id="print-toolbar" class="no-print bg-serf-green text-white rounded-2xl p-4 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-white/15">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-serf-gold">Opciones de Exportación:</span>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer text-xs font-semibold">
+            <input id="preview-toggle-prices" type="checkbox" checked onchange="renderPrintDocumentSheet()" class="w-4 h-4 accent-serf-gold rounded" />
+            <span>Mostrar Precios</span>
+          </label>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 cursor-pointer text-xs font-semibold">
+            <input id="preview-toggle-iva" type="checkbox" checked onchange="renderPrintDocumentSheet()" class="w-4 h-4 accent-serf-gold rounded" />
+            <span>Incluir IVA</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-extrabold shadow-sm cursor-pointer"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Imprimir / Guardar PDF</span>
+          </button>
+          <button
+            type="button"
+            onclick="closePrintPreview()"
+            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+            title="Cerrar vista previa"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- HOJA OFICIAL A4 TALLERES SERF LTDA. -->
+      <div id="print-document-sheet" class="bg-white text-black rounded-xl shadow-2xl p-6 sm:p-10 border border-gray-300 text-[12px] leading-snug">
+        <!-- Contenido renderizado dinámicamente por renderPrintDocumentSheet() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PERFILES DE USUARIO Y LOGOTIPO ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-serf-border rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-serf-green text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Usuarios del Taller y Configuración</h3>
+          <p class="text-xs text-white/75">Cambiar usuario activo, editar datos, logotipo o respaldar</p>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex border-b border-serf-border bg-serf-bg px-6 pt-3 gap-2">
+        <button onclick="switchSettingsTab('profile')" id="stab-profile" class="px-3.5 py-2 text-xs font-bold rounded-t-xl bg-white text-serf-green border-t border-x border-serf-border">
+          Usuarios y Perfil
+        </button>
+        <button onclick="switchSettingsTab('logo')" id="stab-logo" class="px-3.5 py-2 text-xs font-semibold rounded-t-xl text-serf-muted hover:text-serf-ink">
+          Logotipo
+        </button>
+        <button onclick="switchSettingsTab('system')" id="stab-system" class="px-3.5 py-2 text-xs font-semibold rounded-t-xl text-serf-muted hover:text-serf-ink">
+          Respaldo Datos
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[75vh] overflow-y-auto">
+        <!-- TAB PERFILES -->
+        <div id="settings-panel-profile" class="space-y-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-serf-muted mb-2">Seleccionar usuario activo</label>
+            <div id="users-switcher-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <form onsubmit="saveActiveUserProfile(event)" class="pt-4 border-t border-serf-border space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-serf-ink">Editar usuario seleccionado</h4>
+              <button type="button" onclick="createNewUser()" class="text-xs font-bold text-serf-green hover:underline">+ Crear nuevo usuario</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-serf-muted mb-1">Nombre completo</label>
+                <input id="edit-user-name" type="text" required class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-serf-muted mb-1">Cargo / Área</label>
+                <select id="edit-user-role" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl bg-white">
+                  <option value="Dirección Técnica">Dirección Técnica</option>
+                  <option value="Socio Fundador / Administración">Socio Fundador / Administración</option>
+                  <option value="Jefe de Chapa y Pintura">Jefe de Chapa y Pintura</option>
+                  <option value="Mecánica Integral">Mecánica Integral</option>
+                  <option value="Recepción y Peritajes BSE">Recepción y Peritajes BSE</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-serf-green hover:bg-serf-greenLight text-white text-xs font-bold">
+                Guardar Perfil
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB LOGOTIPO -->
+        <div id="settings-panel-logo" class="hidden space-y-4">
+          <p class="text-xs text-serf-muted">Podés usar el logotipo vectorial oficial de SERF Ltda. incluido o cargar tu propio archivo de imagen PNG/JPG.</p>
+          <input
+            type="file"
+            accept="image/*"
+            onchange="handleCustomLogoUpload(event)"
+            class="block w-full text-xs text-serf-muted file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-serf-gold file:text-serf-ink hover:file:bg-serf-goldHover cursor-pointer"
+          />
+          <button type="button" onclick="resetLogoDefault()" class="text-xs font-semibold text-serf-green hover:underline">
+            Restaurar logotipo vectorial oficial SERF Ltda.
+          </button>
+        </div>
+
+        <!-- TAB SISTEMA -->
+        <div id="settings-panel-system" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-serf-bg border border-serf-border space-y-2">
+            <label class="block text-xs font-bold text-serf-ink">API Key de Gemini (Opcional para hosting externo)</label>
+            <p class="text-[11px] text-serf-muted">En este entorno funciona automáticamente. Si subís la web a tu hosting propio (Vercel/Netlify), podés pegar acá tu clave gratuita de Google AI Studio para habilitar la búsqueda de precios con IA.</p>
+            <div class="flex gap-2">
+              <input id="settings-gemini-key" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-1.5 text-xs border border-serf-border rounded-lg bg-white" />
+              <button type="button" onclick="saveGeminiApiKey()" class="px-3 py-1.5 rounded-lg bg-serf-green text-white text-xs font-bold">Guardar Key</button>
+            </div>
+          </div>
+
+          <p class="text-xs text-serf-muted">Todos los presupuestos, órdenes de trabajo, stock, movimientos y usuarios se sincronizan con Supabase y quedan copiados en este navegador.</p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="exportBackupJSON()" class="px-4 py-2 rounded-xl bg-serf-green text-white text-xs font-bold hover:bg-serf-greenLight">
+              Descargar Respaldo JSON
+            </button>
+            <label class="px-4 py-2 rounded-xl border border-serf-border text-xs font-bold cursor-pointer">Importar Respaldo JSON<input type="file" accept=".json" class="hidden" onchange="importBackup(event)" /></label>
+            <button type="button" onclick="resetAllDemoData()" class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">
+              Volver a descargar de la nube
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL AGREGAR / EDITAR REPUESTO EN STOCK ==================== -->
+  <div id="stock-item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-serf-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-serf-green text-white flex items-center justify-between">
+        <h3 id="stock-modal-title" class="font-bold text-base">Agregar Repuesto al Stock</h3>
+        <button onclick="closeStockItemModal()" class="p-1 text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveStockItem(event)" class="p-6 space-y-3.5">
+        <input type="hidden" id="stk-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Código / SKU</label>
+            <input id="stk-sku" type="text" required placeholder="REP-001" class="w-full px-3 py-2 text-sm uppercase border border-serf-border rounded-xl" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-serf-muted mb-1">Categoría</label>
+            <select id="stk-category" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl bg-white">
+              <option value="Carrocería y Chapa">Carrocería y Chapa</option>
+              <option value="Ópticas y Faros">Ópticas y Faros</option>
+              <option value="Suspensión y Tren">Suspensión y Tren</option>
+              <option value="Mecánica y Motor">Mecánica y Motor</option>
+              <option value="Pintura e Insumos">Pintura e Insumos</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Nombre / Descripción del Repuesto</label>
+          <input id="stk-name" type="text" required placeholder="Ej: Paragolpe delantero Suzuki Swift Sport" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Vehículo / Modelo Compatible</label>
+          <input id="stk-vehicle" type="text" placeholder="Ej: Suzuki Swift 2022-2025 / Universal" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Stock Actual</label>
+            <input id="stk-qty" type="number" min="0" required value="1" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Stock Mínimo</label>
+            <input id="stk-min" type="number" min="0" required value="1" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Costo ($U)</label>
+            <input id="stk-cost" type="number" min="0" required value="0" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Venta ($U)</label>
+            <div class="flex gap-1">
+              <input id="stk-price" type="number" min="0" required value="0" class="w-full px-2.5 py-2 text-sm border border-serf-border rounded-xl" />
+            </div>
+          </div>
+        </div>
+        <div class="pt-1 flex items-center justify-between">
+          <button
+            type="button"
+            onclick="quoteStockModalItemWithAI()"
+            id="btn-stk-ai-quote"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-serf-green/30 text-serf-green hover:bg-emerald-100 text-xs font-bold cursor-pointer"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Buscar precio UY con IA</span>
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeStockItemModal()" class="px-4 py-2 rounded-xl border border-serf-border text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold">Guardar en Stock</button>
+          </div>
+        </div>
+        <div id="stk-ai-choices" class="hidden flex flex-wrap gap-2 pt-1">
+          <button type="button" id="btn-stk-use-orig" class="flex-1 px-3 py-1.5 rounded-lg bg-serf-green text-white text-xs font-bold cursor-pointer">Usar Original</button>
+          <button type="button" id="btn-stk-use-alt" class="flex-1 px-3 py-1.5 rounded-lg bg-serf-gold text-serf-ink text-xs font-bold cursor-pointer">Usar Alternativa</button>
+        </div>
+        <p id="stk-ai-feedback" class="hidden text-xs text-serf-green bg-emerald-50 p-2.5 rounded-xl border border-serf-green/20"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL SELECTOR DE STOCK PARA PRESUPUESTOS ==================== -->
+  <div id="stock-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-serf-border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-serf-green text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Seleccionar Repuesto del Stock Interno</h3>
+          <p class="text-xs text-white/75">Se agregará automáticamente al listado del documento con su precio de venta</p>
+        </div>
+        <button onclick="closeStockPickerModal()" class="p-1 text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 border-b border-serf-border bg-serf-bg">
+        <input
+          id="picker-search-input"
+          type="text"
+          oninput="renderStockPickerList()"
+          placeholder="Filtrar por nombre, código SKU o modelo de auto..."
+          class="w-full px-3.5 py-2 text-xs border border-serf-border rounded-xl bg-white focus:outline-none focus:border-serf-green"
+        />
+      </div>
+      <div id="stock-picker-list" class="p-4 max-h-80 overflow-y-auto divide-y divide-serf-border"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NUEVO MOVIMIENTO FINANZAS ==================== -->
+  <div id="movement-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-serf-border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-serf-green text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Registrar Movimiento en Caja</h3>
+        <button onclick="closeMovementModal()" class="p-1 text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveNewMovement(event)" class="p-6 space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="cursor-pointer">
+            <input type="radio" name="mov-type" value="ingreso" checked class="peer sr-only" />
+            <div class="p-2.5 rounded-xl border border-serf-border text-center text-xs font-bold peer-checked:bg-emerald-50 peer-checked:border-serf-green peer-checked:text-serf-green">+ Ingreso</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="mov-type" value="gasto" class="peer sr-only" />
+            <div class="p-2.5 rounded-xl border border-serf-border text-center text-xs font-bold peer-checked:bg-rose-50 peer-checked:border-rose-500 peer-checked:text-rose-700">- Gasto</div>
+          </label>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Concepto / Detalle</label>
+          <input id="mov-concept" type="text" required placeholder="Ej: Factura #101 - Chapa y Pintura" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Categoría</label>
+            <select id="mov-category" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl bg-white">
+              <option value="Servicios Taller">Servicios Taller</option>
+              <option value="Repuestos y Pintura">Repuestos y Pintura</option>
+              <option value="Chapa y Materiales">Chapa y Materiales</option>
+              <option value="Sueldos y Cargas">Sueldos y Cargas</option>
+              <option value="Gastos Fijos / UTE / OSE">Gastos Fijos / UTE / OSE</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Monto ($U)</label>
+            <input id="mov-amount" type="number" min="1" required placeholder="0" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" onclick="closeMovementModal()" class="px-4 py-2 rounded-xl border border-serf-border text-xs font-semibold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold">Registrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NUEVA CONSULTA ==================== -->
+  <div id="consulta-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-serf-border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-serf-green text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Registrar Consulta / Peritaje</h3>
+        <button onclick="closeConsultaModal()" class="p-1 text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveNewConsulta(event)" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Cliente / Asegurado</label>
+          <input id="con-client" type="text" required placeholder="Nombre del cliente" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Vehículo</label>
+            <input id="con-vehicle" type="text" required placeholder="Ej: VW Nivus 2024" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-serf-muted mb-1">Matrícula</label>
+            <input id="con-plate" type="text" required placeholder="SDB 1234" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Aseguradora / Particular</label>
+          <input id="con-insurer" type="text" value="BSE" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Detalle de consulta</label>
+          <input id="con-detail" type="text" required placeholder="Ej: Golpe lateral derecho, cotizar chapa y pintura" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" onclick="closeConsultaModal()" class="px-4 py-2 rounded-xl border border-serf-border text-xs font-semibold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-serf-gold text-serf-ink text-xs font-bold">Guardar Consulta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NUEVO CLIENTE ==================== -->
+  <div id="client-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white border border-serf-border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-serf-green text-white flex items-center justify-between">
+        <h3 class="font-bold text-base">Nuevo Cliente / Aseguradora</h3>
+        <button onclick="closeClientModal()" class="p-1 text-white/70 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="saveNewClient(event)" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Nombre / Razón Social</label>
+          <input id="cli-name" type="text" required class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Vehículos / Convenio</label>
+          <input id="cli-fleet" type="text" required class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-serf-muted mb-1">Teléfono / Nota</label>
+          <input id="cli-note" type="text" required class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+        </div>
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" onclick="closeClientModal()" class="px-4 py-2 rounded-xl border border-serf-border text-xs font-semibold">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-serf-green text-white text-xs font-bold">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-serf-ink text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-white/10">
+    <span class="w-2 h-2 rounded-full bg-serf-gold"></span>
+    <span id="toast-message">Guardado</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DE APLICACIÓN ==================== -->
+  <script>
+    const STORAGE_KEY = 'serf_ltda_prod_v1';
+
+    // Logotipo Vectorial Oficial SERF Ltda. (Fiel al emblema triangular Desde 1979)
+    const OFFICIAL_SERF_LOGO_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220" class="w-full max-h-[112px] h-auto select-none">
+        <rect width="380" height="220" fill="#ffffff" rx="8"/>
+        <!-- Triángulo superior verde oscuro -->
+        <path d="M106 88 L168 20 Q180 8 192 20 L226 65" fill="none" stroke="#054225" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- DESDE 1979 -->
+        <text x="282" y="31" fill="#054225" font-family="'Public Sans', sans-serif" font-weight="800" font-style="italic" font-size="13.5" text-anchor="middle" letter-spacing="1">— DESDE —</text>
+        <text x="282" y="59" fill="#054225" font-family="'Public Sans', sans-serif" font-weight="900" font-style="italic" font-size="34" text-anchor="middle">1979</text>
+        <!-- Base del triángulo -->
+        <path d="M90 138 L62 172 Q54 182 69 182 L296 182 Q311 182 302 172 L272 136" fill="none" stroke="#054225" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Banda inclinada SERF -->
+        <g transform="skewX(-13) rotate(-6.5 190 112)">
+          <rect x="42" y="74" width="296" height="60" fill="#ffffff" stroke="#054225" stroke-width="7.5"/>
+          <text x="190" y="122" fill="#054225" font-family="'Public Sans', sans-serif" font-weight="900" font-size="55" text-anchor="middle" letter-spacing="4">SERF</text>
+        </g>
+        <!-- Ltda. -->
+        <text x="245" y="166" fill="#054225" font-family="'Public Sans', sans-serif" font-weight="800" font-style="italic" font-size="24" text-anchor="middle">Ltda.</text>
+        <!-- Subtítulo inferior -->
+        <text x="190" y="201" fill="#054225" font-family="'Public Sans', sans-serif" font-weight="800" font-style="italic" font-size="13.5" text-anchor="middle" letter-spacing="1.6">— MECÁNICA INTEGRAL —</text>
+        <text x="190" y="216" fill="#054225" font-family="'Public Sans', sans-serif" font-weight="800" font-style="italic" font-size="13" text-anchor="middle" letter-spacing="2">CHAPA Y PINTURA</text>
+      </svg>
+    `;
+
+    // Estado inicial limpio en cero para Producción — SERF Ltda.
+    const DEFAULT_STATE = {
+      customLogo: null,
+      geminiApiKey: '',
+      activeUserId: 'usr-1',
+      exportPrefs: {
+        includePrices: true,
+        includeIva: true
+      },
+      users: [
+        { id: 'usr-1', name: 'Guillermo Oribe', role: 'Dirección Técnica', color: '#F2B51D' },
+        { id: 'usr-2', name: 'Lucas Oribe', role: 'Técnico de apoyo', color: '#10B981' }
+      ],
+      stock: [],
+      documents: [],
+      consultas: [],
+      clients: [
+        { id: 'CLI-1', name: 'BSE — Taller de Apoyo N.º 6062', fleet: 'Convenio oficial siniestros chapa y pintura', note: 'Liquidación directa • Peritajes' }
+      ],
+      transactions: []
+    };
+
+    let store = loadStore();
+    let activeTab = 'presupuestos';
+    let currentEditingDocId = null;
+    let currentPreviewDoc = null;
+    let docSearchFilters = { presupuesto: '', trabajo: '' };
+    let activeAiQuoteContext = null;
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        console.warn('Error al guardar en localStorage:', e);
+      }
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function fmtMoney(val) {
+      const num = Math.round(Number(val) || 0);
+      return '$ ' + num.toLocaleString('es-UY');
+    }
+
+    function getDocSections(doc) {
+      return {
+        parts: doc?.sections?.parts !== false,
+        mecanica: doc?.sections?.mecanica !== false,
+        chapa: doc?.sections?.chapa !== false,
+        pintura: doc?.sections?.pintura !== false
+      };
+    }
+
+    function calcDocTotals(doc) {
+      const sec = getDocSections(doc);
+      const partsSubtotal = sec.parts ? (doc.parts || []).reduce((acc, p) => acc + (Number(p.qty) || 0) * (Number(p.price) || 0), 0) : 0;
+      const mecanicaSubtotal = sec.mecanica ? (doc.mecanica || []).reduce((acc, m) => acc + (Number(m.price ?? ((Number(m.hours) || 0) * (Number(m.rate) || 0))) || 0), 0) : 0;
+      const totalHours = sec.chapa ? (doc.chapa || []).reduce((acc, c) => acc + (Number(c.hours) || 0), 0) : 0;
+      const chapaSubtotal = sec.chapa ? (doc.chapa || []).reduce((acc, c) => acc + (Number(c.hours) || 0) * (Number(c.rate) || 0), 0) : 0;
+      const pinturaSubtotal = sec.pintura ? (doc.pintura || []).reduce((acc, p) => acc + (Number(p.price) || 0), 0) : 0;
+      const netSubtotal = partsSubtotal + mecanicaSubtotal + chapaSubtotal + pinturaSubtotal;
+      const ivaRate = Number(doc.ivaRate ?? 22);
+      const ivaAmount = Math.round(netSubtotal * (ivaRate / 100));
+      const grandTotal = netSubtotal + ivaAmount;
+      return { partsSubtotal, mecanicaSubtotal, totalHours, chapaSubtotal, pinturaSubtotal, netSubtotal, ivaRate, ivaAmount, grandTotal };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSidebarLogo();
+      renderAll();
+    });
+
+    function renderSidebarLogo() {
+      const container = document.getElementById('sidebar-logo-container');
+      if (store.customLogo) {
+        container.innerHTML = `<img src="${store.customLogo}" alt="SERF Ltda." class="w-full max-h-[112px] object-contain" />`;
+      } else {
+        container.innerHTML = OFFICIAL_SERF_LOGO_SVG;
+      }
+    }
+
+    function renderAll() {
+      renderUserUI();
+      renderDocumentsTables();
+      renderStockView();
+      renderSecondaryViews();
+      renderFinanceView();
+      lucide.createIcons();
+    }
+
+    // ==================== USUARIOS ====================
+    function getActiveUser() {
+      return store.users.find(u => u.id === store.activeUserId) || store.users[0];
+    }
+
+    function renderUserUI() {
+      const u = getActiveUser();
+      const initials = u.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+      const av = document.getElementById('sidebar-user-avatar');
+      av.textContent = initials;
+      av.style.backgroundColor = u.color || '#F2B51D';
+      document.getElementById('sidebar-user-name').textContent = u.name;
+      document.getElementById('sidebar-user-role').textContent = u.role;
+      const parts = u.name.split(' ');
+      document.getElementById('header-user-badge').textContent = `${parts[0]} ${parts[1] ? parts[1][0] + '.' : ''}`.trim();
+      const mobBadge = document.getElementById('header-user-badge-mobile');
+      if (mobBadge) mobBadge.textContent = parts[0];
+    }
+
+    // ==================== NAVEGACIÓN ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      const titles = {
+        resumen: 'Resumen General',
+        consultas: 'Consultas y Peritajes',
+        presupuestos: 'Presupuestos',
+        trabajos: 'Trabajos (Órdenes de Taller)',
+        stock: 'Stock de Repuestos e Insumos',
+        clientes: 'Clientes y Aseguradoras',
+        finanzas: 'Finanzas'
+      };
+      document.getElementById('header-title').textContent = titles[tab] || 'SERF Ltda.';
+      document.getElementById('header-breadcrumb').textContent = `Talleres SERF Ltda. / ${titles[tab] || ''}`;
+
+      ['presupuestos', 'trabajos', 'stock', 'resumen', 'consultas', 'clientes', 'finanzas'].forEach(k => {
+        document.getElementById(`view-${k}`).classList.toggle('hidden', k !== tab);
+      });
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-nav') === tab;
+        btn.className = isCurrent
+          ? 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-white/12 text-serf-gold border border-serf-gold/25 shadow-xs transition-all'
+          : 'nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all';
+      });
+
+      document.querySelectorAll('.mnav-item').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-mnav') === tab;
+        btn.className = isCurrent
+          ? 'mnav-item flex flex-col items-center justify-center py-1 px-2 rounded-xl bg-white/12 text-serf-gold font-bold text-[11px] min-w-[60px]'
+          : 'mnav-item flex flex-col items-center justify-center py-1 px-2 rounded-xl text-white/80 font-medium text-[11px] min-w-[60px]';
+      });
+
+      if (tab === 'presupuestos' || tab === 'trabajos') {
+        closeDocEditor();
+      }
+      toggleMobileSidebar(false);
+    }
+
+    // ==================== LISTADO DE PRESUPUESTOS Y ÓRDENES ====================
+    function filterDocs(kind, query) {
+      docSearchFilters[kind] = query.toLowerCase();
+      renderDocumentsTables();
+      lucide.createIcons();
+    }
+
+    function renderDocumentsTables() {
+      const budgets = store.documents.filter(d => d.kind === 'presupuesto');
+      const jobs = store.documents.filter(d => d.kind === 'trabajo');
+
+      document.getElementById('badge-presupuestos').textContent = budgets.length;
+      document.getElementById('badge-trabajos').textContent = jobs.length;
+
+      // Render Presupuestos
+      const bQuery = docSearchFilters.presupuesto;
+      const filteredBudgets = budgets.filter(d =>
+        `${d.number} ${d.vehicle} ${d.plate} ${d.insuredName} ${d.insurer} ${d.claimNum}`.toLowerCase().includes(bQuery)
+      );
+
+      document.getElementById('presupuestos-table-body').innerHTML = filteredBudgets.map(doc => {
+        const totals = calcDocTotals(doc);
+        const pill = doc.status === 'Aprobado' || doc.status === 'Facturado'
+          ? 'bg-emerald-100 text-emerald-800'
+          : 'bg-amber-100 text-amber-800';
+
+        return `
+          <tr class="hover:bg-serf-bg/70 transition-colors">
+            <td class="py-3.5 px-5 whitespace-nowrap">
+              <div class="font-bold text-serf-ink">Presupuesto N.º ${doc.number}</div>
+              <div class="text-xs text-serf-muted">${doc.date}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-serf-ink">${doc.vehicle || 'Sin vehículo'}</div>
+              <div class="text-xs font-bold text-serf-green">${doc.plate || 'Sin matrícula'}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-medium text-serf-ink">${doc.insuredName || 'Particular'}</div>
+              <div class="text-xs text-serf-muted">${doc.insurer} ${doc.claimNum ? '• Sin. #' + doc.claimNum : ''}</div>
+            </td>
+            <td class="py-3.5 px-4 text-center text-xs text-serf-muted">
+              <span class="font-semibold text-serf-ink">${(doc.parts || []).length}</span> rep. •
+              <span class="font-semibold text-serf-ink">${(doc.mecanica || []).length}</span> mec. •
+              <span class="font-semibold text-serf-ink">${totals.totalHours}</span> hs chapa •
+              <span class="font-semibold text-serf-ink">${(doc.pintura || []).length}</span> pint.
+            </td>
+            <td class="py-3.5 px-4 text-right font-bold text-serf-ink whitespace-nowrap">
+              ${fmtMoney(totals.netSubtotal)}
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${pill}">${doc.status}</span>
+            </td>
+            <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-1">
+              <button onclick="openDocEditor('presupuesto', '${doc.id}')" class="px-2.5 py-1.5 rounded-lg bg-serf-green text-white text-xs font-semibold hover:bg-serf-greenLight" title="Editar repuestos, chapa y pintura">
+                Editar
+              </button>
+              <button onclick="quickPrintDoc('${doc.id}')" class="p-1.5 rounded-lg border border-serf-border hover:bg-gray-50 text-serf-ink" title="Exportar PDF Con/Sin Precios e IVA">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteDocument('${doc.id}')" class="p-1.5 rounded-lg text-serf-muted hover:text-rose-600 hover:bg-rose-50" title="Eliminar">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Trabajos (Órdenes)
+      document.getElementById('trabajos-table-body').innerHTML = jobs.map(doc => {
+        const totals = calcDocTotals(doc);
+        return `
+          <tr class="hover:bg-serf-bg/70 transition-colors">
+            <td class="py-3.5 px-5 whitespace-nowrap">
+              <div class="font-bold text-serf-ink">Orden #${doc.number}</div>
+              <div class="text-xs text-serf-muted">${doc.date}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-serf-ink">${doc.vehicle}</div>
+              <div class="text-xs font-bold text-serf-green">${doc.plate}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-medium text-serf-ink">${doc.insuredName}</div>
+              <div class="text-xs text-serf-muted">${doc.insurer}</div>
+            </td>
+            <td class="py-3.5 px-4 text-center font-bold text-serf-green">${totals.totalHours} hs</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">${doc.status}</span>
+            </td>
+            <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-1">
+              <button onclick="openDocEditor('trabajo', '${doc.id}')" class="px-2.5 py-1.5 rounded-lg bg-serf-green text-white text-xs font-semibold hover:bg-serf-greenLight">
+                Abrir Orden
+              </button>
+              <button onclick="quickPrintDoc('${doc.id}')" class="p-1.5 rounded-lg border border-serf-border hover:bg-gray-50 text-serf-ink" title="Imprimir Orden de Taller">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== EDITOR DETALLADO DE PRESUPUESTO / ORDEN ====================
+    function openDocEditor(kind, docId) {
+      // Asegurar que estamos en la vista presupuestos donde vive el editor
+      if (activeTab !== 'presupuestos') {
+        switchTab('presupuestos');
+      }
+
+      let doc;
+      if (docId) {
+        doc = structuredClone(store.documents.find(d => d.id === docId));
+        if (!doc.mecanica) doc.mecanica = [];
+        doc.sections = getDocSections(doc);
+      } else {
+        const nextNum = store.documents.filter(d => d.kind === kind).length + 1;
+        doc = {
+          id: 'DOC-' + Date.now(),
+          kind,
+          number: kind === 'trabajo' ? String(4105 + nextNum) : String(nextNum),
+          date: getTodayStr(),
+          status: kind === 'trabajo' ? 'En Taller' : 'Pendiente',
+          ivaRate: 22,
+          sections: { parts: true, mecanica: true, chapa: true, pintura: true },
+          insurer: 'BSE (Banco de Seguros del Estado)',
+          claimNum: '',
+          insuredName: '',
+          vehicle: '',
+          plate: '',
+          km: '',
+          chassis: '',
+          policy: '',
+          claimDate: '',
+          phone: '',
+          parts: [{ name: '', qty: 1, price: 0 }],
+          mecanica: [{ task: '', price: 0 }],
+          chapa: [{ task: '', hours: 1, rate: 1450 }],
+          pintura: [{ piece: '', type: 'Completo', price: 0 }]
+        };
+      }
+
+      currentEditingDocId = doc.id;
+      window._draftDoc = doc;
+
+      document.getElementById('presupuestos-list-panel').classList.add('hidden');
+      document.getElementById('doc-editor-panel').classList.remove('hidden');
+
+      document.getElementById('editor-doc-badge').textContent = doc.kind === 'trabajo' ? 'ORDEN DE TRABAJO' : 'PRESUPUESTO';
+      document.getElementById('editor-doc-heading').textContent = `${doc.kind === 'trabajo' ? 'Orden de Trabajo' : 'Presupuesto'} N.º ${doc.number}`;
+      document.getElementById('btn-convert-to-job').classList.toggle('hidden', doc.kind === 'trabajo');
+
+      // Cargar campos
+      document.getElementById('ed-number').value = doc.number;
+      document.getElementById('ed-date').value = doc.date;
+      document.getElementById('ed-status').value = doc.status;
+      document.getElementById('ed-iva-rate').value = doc.ivaRate ?? 22;
+      document.getElementById('ed-insurer').value = doc.insurer || '';
+      document.getElementById('ed-claim-num').value = doc.claimNum || '';
+      document.getElementById('ed-insured-name').value = doc.insuredName || '';
+      document.getElementById('ed-vehicle').value = doc.vehicle || '';
+      document.getElementById('ed-plate').value = doc.plate || '';
+      document.getElementById('ed-km').value = doc.km || '';
+      document.getElementById('ed-chassis').value = doc.chassis || '';
+      document.getElementById('ed-policy').value = doc.policy || '';
+      document.getElementById('ed-claim-date').value = doc.claimDate || '';
+      document.getElementById('ed-phone').value = doc.phone || '';
+
+      document.getElementById('opt-include-prices').checked = store.exportPrefs.includePrices;
+      document.getElementById('opt-include-iva').checked = store.exportPrefs.includeIva;
+
+      applySectionsVisibility();
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function toggleDocSection(secKey, enabled) {
+      if (!window._draftDoc) return;
+      if (!window._draftDoc.sections) window._draftDoc.sections = getDocSections(window._draftDoc);
+      window._draftDoc.sections[secKey] = enabled;
+      applySectionsVisibility();
+      recalcEditorTotals();
+    }
+
+    function applySectionsVisibility() {
+      const doc = window._draftDoc;
+      if (!doc) return;
+      const sec = getDocSections(doc);
+      ['parts', 'mecanica', 'chapa', 'pintura'].forEach(key => {
+        const chk = document.getElementById(`sec-toggle-${key}`);
+        const blk = document.getElementById(`section-block-${key}`);
+        const sumRow = document.getElementById(`sum-row-${key}`);
+        if (chk) chk.checked = sec[key];
+        if (blk) blk.classList.toggle('hidden', !sec[key]);
+        if (sumRow) sumRow.classList.toggle('hidden', !sec[key]);
+      });
+    }
+
+    function closeDocEditor() {
+      document.getElementById('doc-editor-panel').classList.add('hidden');
+      document.getElementById('presupuestos-list-panel').classList.remove('hidden');
+      currentEditingDocId = null;
+      window._draftDoc = null;
+    }
+
+    function renderEditorRows() {
+      const doc = window._draftDoc;
+      if (!doc) return;
+
+      // Repuestos
+      document.getElementById('parts-count-badge').textContent = doc.parts.length;
+      document.getElementById('ed-parts-tbody').innerHTML = doc.parts.map((p, idx) => {
+        const sub = (Number(p.qty) || 0) * (Number(p.price) || 0);
+        const stockTag = p.stockId ? `<span class="inline-block ml-1.5 px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-100 text-serf-green">STOCK</span>` : '';
+        return `
+          <tr>
+            <td class="py-2 px-3 text-xs text-serf-muted font-semibold">${idx + 1}</td>
+            <td class="py-2 px-3">
+              <div class="flex items-center">
+                <input type="text" value="${escapeAttr(p.name)}" oninput="updatePart(${idx}, 'name', this.value)" placeholder="Nombre del repuesto..." class="w-full min-w-[160px] px-2.5 py-1.5 text-sm border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+                ${stockTag}
+              </div>
+            </td>
+            <td class="py-2 px-3">
+              <input type="number" min="1" value="${p.qty}" oninput="updatePart(${idx}, 'qty', this.value)" class="w-20 mx-auto block px-2 py-1.5 text-sm text-center border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-3">
+              <input id="part-price-input-${idx}" type="number" min="0" value="${p.price}" oninput="updatePart(${idx}, 'price', this.value)" class="w-28 ml-auto block px-2.5 py-1.5 text-sm text-right border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-3 text-center">
+              <button type="button" id="btn-ai-part-${idx}" onclick="quoteBudgetPartWithAI(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-serf-green/30 text-serf-green hover:bg-emerald-100 text-xs font-bold cursor-pointer whitespace-nowrap" title="Buscar precio en Uruguay con IA">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Precio UY</span>
+              </button>
+            </td>
+            <td class="py-2 px-3 text-right font-semibold text-serf-ink whitespace-nowrap" id="part-sub-${idx}">
+              ${fmtMoney(sub)}
+            </td>
+            <td class="py-2 px-3 text-center">
+              <button type="button" onclick="removePartRow(${idx})" class="p-1.5 text-serf-muted hover:text-rose-600" title="Quitar repuesto">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Trabajos de Mecánica
+      document.getElementById('ed-mecanica-tbody').innerHTML = (doc.mecanica || []).map((m, idx) => {
+        const valPrice = m.price ?? ((Number(m.hours) || 0) * (Number(m.rate) || 0));
+        return `
+          <tr>
+            <td class="py-2 px-2">
+              <input type="text" value="${escapeAttr(m.task)}" oninput="updateMecanica(${idx}, 'task', this.value)" placeholder="Ej: Cambio amortiguador / alineación" class="w-full px-2.5 py-1.5 text-sm border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-2">
+              <input type="number" min="0" value="${valPrice}" oninput="updateMecanica(${idx}, 'price', this.value)" class="w-full px-2.5 py-1.5 text-sm text-right border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-1 text-center">
+              <button type="button" onclick="removeMecanicaRow(${idx})" class="p-1 text-serf-muted hover:text-rose-600" title="Quitar tarea">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Trabajos de Chapa
+      document.getElementById('ed-chapa-tbody').innerHTML = (doc.chapa || []).map((c, idx) => {
+        const sub = (Number(c.hours) || 0) * (Number(c.rate) || 0);
+        return `
+          <tr>
+            <td class="py-2 px-2">
+              <input type="text" value="${escapeAttr(c.task)}" oninput="updateChapa(${idx}, 'task', this.value)" placeholder="Ej: Enderezar punta de chasis" class="w-full px-2.5 py-1.5 text-sm border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-1.5">
+              <input type="number" min="0" step="0.5" value="${c.hours}" oninput="updateChapa(${idx}, 'hours', this.value)" class="w-16 mx-auto block px-1.5 py-1.5 text-sm text-center border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-1.5">
+              <input type="number" min="0" value="${c.rate}" oninput="updateChapa(${idx}, 'rate', this.value)" class="w-24 ml-auto block px-2 py-1.5 text-sm text-right border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-1.5 text-right font-semibold text-serf-ink whitespace-nowrap" id="chapa-sub-${idx}">
+              ${fmtMoney(sub)}
+            </td>
+            <td class="py-2 px-1 text-center">
+              <button type="button" onclick="removeChapaRow(${idx})" class="p-1 text-serf-muted hover:text-rose-600" title="Quitar trabajo">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Trabajos de Pintura
+      document.getElementById('ed-pintura-tbody').innerHTML = doc.pintura.map((p, idx) => {
+        return `
+          <tr>
+            <td class="py-2 px-2.5">
+              <input type="text" value="${escapeAttr(p.piece)}" oninput="updatePintura(${idx}, 'piece', this.value)" placeholder="Ej: Espolón, Puerta del. der." class="w-full px-2.5 py-1.5 text-sm border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-2">
+              <select onchange="updatePintura(${idx}, 'type', this.value)" class="w-full px-2 py-1.5 text-xs font-semibold border border-serf-border rounded-lg bg-white focus:outline-none focus:border-serf-green">
+                <option value="Completo" ${p.type === 'Completo' ? 'selected' : ''}>Completo</option>
+                <option value="Difuminado" ${p.type === 'Difuminado' ? 'selected' : ''}>Difuminado</option>
+                <option value="Preparación y pintura" ${p.type === 'Preparación y pintura' ? 'selected' : ''}>Prep. y pintura</option>
+                <option value="Pulido / Lustrado" ${p.type === 'Pulido / Lustrado' ? 'selected' : ''}>Pulido / Lustrado</option>
+              </select>
+            </td>
+            <td class="py-2 px-2">
+              <input type="number" min="0" value="${p.price}" oninput="updatePintura(${idx}, 'price', this.value)" class="w-full px-2 py-1.5 text-sm text-right border border-serf-border rounded-lg focus:outline-none focus:border-serf-green" />
+            </td>
+            <td class="py-2 px-2 text-center">
+              <button type="button" onclick="removePinturaRow(${idx})" class="p-1 text-serf-muted hover:text-rose-600" title="Quitar pieza">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== GESTIÓN DE STOCK DE REPUESTOS ====================
+    function renderStockView() {
+      const items = store.stock || [];
+      const lowItems = items.filter(i => Number(i.qty) <= Number(i.min));
+      const totalValue = items.reduce((acc, i) => acc + (Number(i.qty) || 0) * (Number(i.cost) || 0), 0);
+      const totalUnits = items.reduce((acc, i) => acc + (Number(i.qty) || 0), 0);
+
+      document.getElementById('badge-stock').textContent = lowItems.length;
+      document.getElementById('badge-stock').classList.toggle('hidden', lowItems.length === 0);
+      document.getElementById('stock-kpi-items').textContent = items.length;
+      document.getElementById('stock-kpi-value').textContent = fmtMoney(totalValue);
+      document.getElementById('stock-kpi-low').textContent = lowItems.length;
+      document.getElementById('stock-kpi-units').textContent = totalUnits;
+
+      const q = (document.getElementById('stock-search-input')?.value || '').toLowerCase();
+      const cat = document.getElementById('stock-category-filter')?.value || 'ALL';
+
+      const filtered = items.filter(i => {
+        const matchText = `${i.sku} ${i.name} ${i.vehicle} ${i.category}`.toLowerCase().includes(q);
+        if (!matchText) return false;
+        if (cat === 'ALL') return true;
+        if (cat === 'low') return Number(i.qty) <= Number(i.min);
+        return i.category === cat;
+      });
+
+      document.getElementById('stock-table-body').innerHTML = filtered.map(item => {
+        const qty = Number(item.qty) || 0;
+        const min = Number(item.min) || 0;
+        let statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Disponible</span>';
+        if (qty === 0) {
+          statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Sin Stock</span>';
+        } else if (qty <= min) {
+          statusBadge = '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Stock Bajo</span>';
+        }
+
+        return `
+          <tr class="hover:bg-serf-bg/70 transition-colors">
+            <td class="py-3.5 px-5 font-mono text-xs font-bold text-serf-green whitespace-nowrap">${item.sku}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-serf-ink">${item.name}</div>
+              <div class="text-xs text-serf-muted">${item.vehicle || 'Compatibilidad general'}</div>
+            </td>
+            <td class="py-3.5 px-4 text-xs font-medium text-serf-muted">${item.category}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="inline-flex items-center gap-2 bg-serf-bg border border-serf-border rounded-xl px-2 py-1">
+                <button type="button" onclick="adjustStockQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-serf-border hover:bg-gray-100 font-bold text-xs cursor-pointer">-</button>
+                <span class="w-7 text-center font-extrabold text-sm ${qty <= min ? 'text-rose-600' : 'text-serf-ink'}">${qty}</span>
+                <button type="button" onclick="adjustStockQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-serf-border hover:bg-gray-100 font-bold text-xs cursor-pointer">+</button>
+              </div>
+              <div class="text-[10px] text-serf-muted text-center mt-0.5">Mín: ${min}</div>
+            </td>
+            <td class="py-3.5 px-4 text-right text-xs text-serf-muted whitespace-nowrap">${fmtMoney(item.cost)}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-serf-ink whitespace-nowrap">${fmtMoney(item.price)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${statusBadge}</td>
+            <td class="py-3.5 px-5 text-right whitespace-nowrap space-x-1">
+              <button type="button" onclick="openStockItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg border border-serf-border hover:bg-gray-50 text-xs font-semibold text-serf-ink">
+                Editar
+              </button>
+              <button type="button" onclick="deleteStockItem('${item.id}')" class="p-1.5 rounded-lg text-serf-muted hover:text-rose-600 hover:bg-rose-50" title="Eliminar">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function adjustStockQty(id, delta) {
+      const item = store.stock.find(i => i.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, (Number(item.qty) || 0) + delta);
+      saveStore();
+      renderStockView();
+    }
+
+    // ==================== STOCK ITEM MODAL & QUOTE ====================
+    function openStockItemModal(id) {
+      const modal = document.getElementById('stock-item-modal');
+      const fb = document.getElementById('stk-ai-feedback');
+      const choices = document.getElementById('stk-ai-choices');
+      if (fb) fb.classList.add('hidden');
+      if (choices) choices.classList.add('hidden');
+      if (id) {
+        const item = store.stock.find(i => i.id === id);
+        document.getElementById('stock-modal-title').textContent = 'Editar Repuesto en Stock';
+        document.getElementById('stk-id').value = item.id;
+        document.getElementById('stk-sku').value = item.sku;
+        document.getElementById('stk-category').value = item.category;
+        document.getElementById('stk-name').value = item.name;
+        document.getElementById('stk-vehicle').value = item.vehicle || '';
+        document.getElementById('stk-qty').value = item.qty;
+        document.getElementById('stk-min').value = item.min;
+        document.getElementById('stk-cost').value = item.cost;
+        document.getElementById('stk-price').value = item.price;
+      } else {
+        document.getElementById('stock-modal-title').textContent = 'Agregar Repuesto al Stock';
+        document.getElementById('stk-id').value = '';
+        document.getElementById('stk-sku').value = 'REP-' + String(store.stock.length + 101);
+        document.getElementById('stk-category').value = 'Carrocería y Chapa';
+        document.getElementById('stk-name').value = '';
+        document.getElementById('stk-vehicle').value = '';
+        document.getElementById('stk-qty').value = 1;
+        document.getElementById('stk-min').value = 1;
+        document.getElementById('stk-cost').value = 0;
+        document.getElementById('stk-price').value = 0;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeStockItemModal() {
+      const modal = document.getElementById('stock-item-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveStockItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('stk-id').value;
+      const payload = {
+        id: id || 'STK-' + Date.now(),
+        sku: document.getElementById('stk-sku').value.trim().toUpperCase(),
+        category: document.getElementById('stk-category').value,
+        name: document.getElementById('stk-name').value.trim(),
+        vehicle: document.getElementById('stk-vehicle').value.trim(),
+        qty: Number(document.getElementById('stk-qty').value) || 0,
+        min: Number(document.getElementById('stk-min').value) || 0,
+        cost: Number(document.getElementById('stk-cost').value) || 0,
+        price: Number(document.getElementById('stk-price').value) || 0
+      };
+      if (id) {
+        const idx = store.stock.findIndex(i => i.id === id);
+        if (idx >= 0) store.stock[idx] = payload;
+      } else {
+        store.stock.unshift(payload);
+      }
+      saveStore();
+      closeStockItemModal();
+      renderStockView();
+      lucide.createIcons();
+      showToast('Repuesto guardado en Stock');
+    }
+
+    function deleteStockItem(id) {
+      store.stock = store.stock.filter(i => i.id !== id);
+      saveStore();
+      renderStockView();
+      lucide.createIcons();
+      showToast('Repuesto eliminado del catálogo');
+    }
+
+    // Selector de Stock dentro de Presupuestos / Órdenes
+    function openStockPickerModal() {
+      renderStockPickerList();
+      const m = document.getElementById('stock-picker-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeStockPickerModal() {
+      const m = document.getElementById('stock-picker-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function renderStockPickerList() {
+      const q = (document.getElementById('picker-search-input')?.value || '').toLowerCase();
+      const items = (store.stock || []).filter(i =>
+        `${i.sku} ${i.name} ${i.vehicle}`.toLowerCase().includes(q)
+      );
+      document.getElementById('stock-picker-list').innerHTML = items.map(i => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] font-bold text-serf-green">${i.sku}</span>
+              <span class="text-sm font-bold text-serf-ink">${i.name}</span>
+            </div>
+            <div class="text-xs text-serf-muted">${i.vehicle || 'General'} • Disponibles: <strong>${i.qty} unid.</strong></div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-bold text-sm text-serf-ink">${fmtMoney(i.price)}</span>
+            <button
+              type="button"
+              onclick="pickStockItemToBudget('${i.id}')"
+              class="px-3 py-1.5 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold cursor-pointer"
+            >
+              + Agregar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function pickStockItemToBudget(stockId) {
+      const item = store.stock.find(i => i.id === stockId);
+      if (!item || !window._draftDoc) return;
+      // Si la primera fila está vacía, reemplazarla
+      if (window._draftDoc.parts.length === 1 && !window._draftDoc.parts[0].name.trim()) {
+        window._draftDoc.parts[0] = { name: item.name, qty: 1, price: item.price, stockId: item.id };
+      } else {
+        window._draftDoc.parts.push({ name: item.name, qty: 1, price: item.price, stockId: item.id });
+      }
+      closeStockPickerModal();
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+      showToast(`"${item.name}" agregado desde Stock`);
+    }
+
+    function deductDocPartsFromStock() {
+      if (!window._draftDoc) return;
+      let deductedCount = 0;
+      window._draftDoc.parts.forEach(p => {
+        // Buscar por stockId o coincidencia exacta de nombre
+        const match = p.stockId
+          ? store.stock.find(s => s.id === p.stockId)
+          : store.stock.find(s => s.name.trim().toLowerCase() === p.name.trim().toLowerCase());
+        if (match && match.qty > 0) {
+          const take = Math.min(match.qty, Number(p.qty) || 1);
+          match.qty -= take;
+          deductedCount += take;
+        }
+      });
+      if (deductedCount > 0) {
+        saveStore();
+        renderStockView();
+        showToast(`Se descontaron ${deductedCount} unidad(es) del Stock de repuestos`);
+      } else {
+        showToast('No hay repuestos vinculados con stock disponible en este listado');
+      }
+    }
+
+    // ==================== COTIZACIÓN DE REPUESTOS EN URUGUAY CON IA (GEMINI + GOOGLE SEARCH) ====================
+    async function queryUruguayPartPriceWithGemini(partName, vehicleInfo) {
+      const apiKey = store.geminiApiKey || '';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      const systemPrompt = `Eres un tasador y jefe de repuestos automotrices en Montevideo, Uruguay (Taller SERF Ltda.). 
+Busca precios actuales en el mercado de Uruguay (Mercado Libre Uruguay, representantes oficiales y casas de repuestos en Montevideo/Uruguay) diferenciando entre pieza ORIGINAL (OEM / genuina) y pieza ALTERNATIVA (genérica / importada).
+Responde SIEMPRE en español rioplatense con este formato exacto en las dos primeras líneas (solo números enteros en pesos uruguayos $U sin puntos ni símbolos; si alguno no aplica pon 0):
+PRECIO_ORIGINAL_UYU: [numero entero]
+PRECIO_ALTERNATIVA_UYU: [numero entero]
+Y a partir de la tercera línea, escribe un resumen breve (2-3 líneas) indicando las referencias encontradas en Uruguay para ambas opciones.`;
+
+      const userQuery = `Buscar precio actual en Uruguay (en pesos uruguayos $U, o convirtiendo dólares a pesos uruguayos a cotización actual) del repuesto automotriz: "${partName}" para el vehículo "${vehicleInfo || 'automóvil'}". Indicar precio de pieza original y precio de pieza alternativa.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        tools: [{ google_search: {} }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      let lastErr;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const candidate = result.candidates?.[0];
+          const text = candidate?.content?.parts?.[0]?.text || '';
+          const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+          const sources = attributions
+            .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
+            .filter(s => s.uri && s.title)
+            .slice(0, 3);
+
+          const origMatch = text.match(/PRECIO_ORIGINAL_UYU:\s*(\d+)/i);
+          const altMatch = text.match(/PRECIO_ALTERNATIVA_UYU:\s*(\d+)/i);
+          const originalPrice = origMatch ? parseInt(origMatch[1], 10) : 0;
+          const alternativePrice = altMatch ? parseInt(altMatch[1], 10) : 0;
+
+          const cleanSummary = text
+            .replace(/PRECIO_ORIGINAL_UYU:\s*\d+/i, '')
+            .replace(/PRECIO_ALTERNATIVA_UYU:\s*\d+/i, '')
+            .trim();
+
+          return { originalPrice, alternativePrice, summary: cleanSummary, sources };
+        } catch (err) {
+          lastErr = err;
+          await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+        }
+      }
+      throw lastErr;
+    }
+
+    async function quoteBudgetPartWithAI(idx) {
+      const doc = window._draftDoc;
+      if (!doc || !doc.parts[idx]) return;
+      const partName = doc.parts[idx].name.trim();
+      if (!partName) {
+        showToast('Escribí primero el nombre del repuesto para buscar su precio en Uruguay');
+        return;
+      }
+      const vehicleInfo = document.getElementById('ed-vehicle')?.value.trim() || doc.vehicle || '';
+      const btn = document.getElementById(`btn-ai-part-${idx}`);
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-pulse">Buscando...</span>`;
+
+      try {
+        const res = await queryUruguayPartPriceWithGemini(partName, vehicleInfo);
+        activeAiQuoteContext = {
+          idx,
+          originalPrice: res.originalPrice,
+          alternativePrice: res.alternativePrice
+        };
+
+        document.getElementById('ai-quote-part-title').textContent = `${partName} ${vehicleInfo ? '(' + vehicleInfo + ')' : ''}`;
+        document.getElementById('ai-quote-summary').textContent = res.summary || 'Referencias consultadas en el mercado uruguayo.';
+
+        const origEl = document.getElementById('ai-quote-original-price');
+        const altEl = document.getElementById('ai-quote-alt-price');
+        const btnOrig = document.getElementById('btn-apply-original');
+        const btnAlt = document.getElementById('btn-apply-alt');
+
+        origEl.textContent = res.originalPrice > 0 ? fmtMoney(res.originalPrice) : 'S/D';
+        altEl.textContent = res.alternativePrice > 0 ? fmtMoney(res.alternativePrice) : 'S/D';
+        btnOrig.disabled = res.originalPrice <= 0;
+        btnAlt.disabled = res.alternativePrice <= 0;
+        btnOrig.classList.toggle('opacity-40', res.originalPrice <= 0);
+        btnAlt.classList.toggle('opacity-40', res.alternativePrice <= 0);
+
+        const sourcesEl = document.getElementById('ai-quote-sources');
+        sourcesEl.innerHTML = res.sources.map(s =>
+          `<a href="${s.uri}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-serf-green underline hover:text-serf-greenDark">${s.title}</a>`
+        ).join('');
+
+        document.getElementById('ai-quote-result-box').classList.remove('hidden');
+        lucide.createIcons();
+      } catch (e) {
+        const mlQuery = encodeURIComponent(`${partName} ${vehicleInfo}`.trim());
+        window.open(`https://listado.mercadolibre.com.uy/${mlQuery}`, '_blank', 'noopener');
+        showToast('Sin API Key válida: abriendo búsqueda en Mercado Libre Uruguay.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+        lucide.createIcons();
+      }
+    }
+
+    function applyAiSuggestedPrice(kind) {
+      if (!activeAiQuoteContext || !window._draftDoc) return;
+      const { idx, originalPrice, alternativePrice } = activeAiQuoteContext;
+      const chosenPrice = kind === 'original' ? originalPrice : alternativePrice;
+      const label = kind === 'original' ? 'Original' : 'Alternativa';
+
+      if (chosenPrice > 0 && window._draftDoc.parts[idx]) {
+        window._draftDoc.parts[idx].price = chosenPrice;
+        const inp = document.getElementById(`part-price-input-${idx}`);
+        if (inp) inp.value = chosenPrice;
+        updatePart(idx, 'price', chosenPrice);
+        showToast(`Precio ${label} (${fmtMoney(chosenPrice)}) aplicado`);
+      }
+      closeAiQuoteBox();
+    }
+
+    function closeAiQuoteBox() {
+      document.getElementById('ai-quote-result-box').classList.add('hidden');
+      activeAiQuoteContext = null;
+    }
+
+    async function quoteStockModalItemWithAI() {
+      const partName = document.getElementById('stk-name').value.trim();
+      const vehicleInfo = document.getElementById('stk-vehicle').value.trim();
+      if (!partName) {
+        showToast('Ingresá el nombre del repuesto primero');
+        return;
+      }
+      const btn = document.getElementById('btn-stk-ai-quote');
+      const fb = document.getElementById('stk-ai-feedback');
+      const choices = document.getElementById('stk-ai-choices');
+      btn.disabled = true;
+      choices.classList.add('hidden');
+      fb.classList.remove('hidden');
+      fb.textContent = 'Buscando precios de pieza Original y Alternativa en Uruguay...';
+
+      try {
+        const res = await queryUruguayPartPriceWithGemini(partName, vehicleInfo);
+        const btnOrig = document.getElementById('btn-stk-use-orig');
+        const btnAlt = document.getElementById('btn-stk-use-alt');
+
+        btnOrig.textContent = res.originalPrice > 0 ? `Usar Original: ${fmtMoney(res.originalPrice)}` : 'Original: S/D';
+        btnAlt.textContent = res.alternativePrice > 0 ? `Usar Alternativa: ${fmtMoney(res.alternativePrice)}` : 'Alternativa: S/D';
+
+        btnOrig.onclick = () => {
+          if (res.originalPrice > 0) document.getElementById('stk-price').value = res.originalPrice;
+        };
+        btnAlt.onclick = () => {
+          if (res.alternativePrice > 0) document.getElementById('stk-price').value = res.alternativePrice;
+        };
+
+        choices.classList.remove('hidden');
+        fb.textContent = res.summary;
+      } catch (e) {
+        fb.textContent = 'No se pudo obtener cotización automática en este momento.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function saveGeminiApiKey() {
+      store.geminiApiKey = document.getElementById('settings-gemini-key').value.trim();
+      saveStore();
+      showToast('API Key de Gemini guardada');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    function updatePart(idx, field, val) {
+      window._draftDoc.parts[idx][field] = field === 'name' ? val : Number(val);
+      const subEl = document.getElementById(`part-sub-${idx}`);
+      if (subEl) {
+        const p = window._draftDoc.parts[idx];
+        subEl.textContent = fmtMoney((Number(p.qty) || 0) * (Number(p.price) || 0));
+      }
+      recalcEditorTotals();
+    }
+
+    function addPartRow() {
+      window._draftDoc.parts.push({ name: '', qty: 1, price: 0 });
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function removePartRow(idx) {
+      window._draftDoc.parts.splice(idx, 1);
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function updateMecanica(idx, field, val) {
+      window._draftDoc.mecanica[idx][field] = field === 'task' ? val : Number(val);
+      recalcEditorTotals();
+    }
+
+    function addMecanicaRow() {
+      if (!window._draftDoc.mecanica) window._draftDoc.mecanica = [];
+      window._draftDoc.mecanica.push({ task: '', price: 0 });
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function removeMecanicaRow(idx) {
+      window._draftDoc.mecanica.splice(idx, 1);
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function updateChapa(idx, field, val) {
+      window._draftDoc.chapa[idx][field] = field === 'task' ? val : Number(val);
+      const subEl = document.getElementById(`chapa-sub-${idx}`);
+      if (subEl) {
+        const c = window._draftDoc.chapa[idx];
+        subEl.textContent = fmtMoney((Number(c.hours) || 0) * (Number(c.rate) || 0));
+      }
+      recalcEditorTotals();
+    }
+
+    function addChapaRow() {
+      window._draftDoc.chapa.push({ task: '', hours: 1, rate: 1450 });
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function removeChapaRow(idx) {
+      window._draftDoc.chapa.splice(idx, 1);
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function updatePintura(idx, field, val) {
+      window._draftDoc.pintura[idx][field] = field === 'price' ? Number(val) : val;
+      recalcEditorTotals();
+    }
+
+    function addPinturaRow() {
+      window._draftDoc.pintura.push({ piece: '', type: 'Completo', price: 7800 });
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function removePinturaRow(idx) {
+      window._draftDoc.pintura.splice(idx, 1);
+      renderEditorRows();
+      recalcEditorTotals();
+      lucide.createIcons();
+    }
+
+    function collectEditorHeaderFields() {
+      const doc = window._draftDoc;
+      if (!doc) return null;
+      doc.number = document.getElementById('ed-number').value.trim() || '1';
+      doc.date = document.getElementById('ed-date').value.trim() || getTodayStr();
+      doc.status = document.getElementById('ed-status').value;
+      doc.ivaRate = Number(document.getElementById('ed-iva-rate').value) || 0;
+      doc.insurer = document.getElementById('ed-insurer').value.trim();
+      doc.claimNum = document.getElementById('ed-claim-num').value.trim();
+      doc.insuredName = document.getElementById('ed-insured-name').value.trim();
+      doc.vehicle = document.getElementById('ed-vehicle').value.trim();
+      doc.plate = document.getElementById('ed-plate').value.trim().toUpperCase();
+      doc.km = document.getElementById('ed-km').value.trim();
+      doc.chassis = document.getElementById('ed-chassis').value.trim();
+      doc.policy = document.getElementById('ed-policy').value.trim();
+      doc.claimDate = document.getElementById('ed-claim-date').value.trim();
+      doc.phone = document.getElementById('ed-phone').value.trim();
+      return doc;
+    }
+
+    function recalcEditorTotals() {
+      const doc = collectEditorHeaderFields();
+      if (!doc) return;
+      const t = calcDocTotals(doc);
+      document.getElementById('opt-iva-label').textContent = t.ivaRate;
+      document.getElementById('ed-total-mec-count').textContent = `${(doc.mecanica || []).length} ítems`;
+      document.getElementById('ed-total-hours').textContent = `${t.totalHours} hs`;
+      document.getElementById('ed-total-paint-pieces').textContent = `${(doc.pintura || []).length} piezas`;
+      document.getElementById('sum-parts').textContent = fmtMoney(t.partsSubtotal);
+      document.getElementById('sum-mecanica').textContent = fmtMoney(t.mecanicaSubtotal);
+      document.getElementById('sum-hours-inline').textContent = t.totalHours;
+      document.getElementById('sum-chapa').textContent = fmtMoney(t.chapaSubtotal);
+      document.getElementById('sum-pintura').textContent = fmtMoney(t.pinturaSubtotal);
+      document.getElementById('sum-subtotal').textContent = fmtMoney(t.netSubtotal);
+      document.getElementById('sum-iva-pct').textContent = t.ivaRate;
+      document.getElementById('sum-iva').textContent = fmtMoney(t.ivaAmount);
+      document.getElementById('sum-total-iva').textContent = fmtMoney(t.grandTotal);
+    }
+
+    function syncExportPrefs() {
+      store.exportPrefs.includePrices = document.getElementById('opt-include-prices').checked;
+      store.exportPrefs.includeIva = document.getElementById('opt-include-iva').checked;
+      saveStore();
+    }
+
+    function saveCurrentDoc() {
+      const doc = collectEditorHeaderFields();
+      if (!doc) return;
+      const sec = getDocSections(doc);
+      doc.sections = sec;
+      // Limpiar filas totalmente vacías o de secciones desactivadas
+      doc.parts = sec.parts ? doc.parts.filter(p => p.name.trim() !== '') : [];
+      doc.mecanica = sec.mecanica ? (doc.mecanica || []).filter(m => m.task.trim() !== '') : [];
+      doc.chapa = sec.chapa ? doc.chapa.filter(c => c.task.trim() !== '') : [];
+      doc.pintura = sec.pintura ? doc.pintura.filter(p => p.piece.trim() !== '') : [];
+
+      const idx = store.documents.findIndex(d => d.id === doc.id);
+      if (idx >= 0) {
+        store.documents[idx] = structuredClone(doc);
+      } else {
+        store.documents.unshift(structuredClone(doc));
+      }
+      saveStore();
+      renderAll();
+      showToast(`${doc.kind === 'trabajo' ? 'Orden de trabajo' : 'Presupuesto'} N.º ${doc.number} guardado`);
+    }
+
+    function deleteDocument(id) {
+      store.documents = store.documents.filter(d => d.id !== id);
+      saveStore();
+      renderAll();
+      showToast('Documento eliminado');
+    }
+
+    function convertCurrentBudgetToJob() {
+      saveCurrentDoc();
+      const budget = window._draftDoc;
+      if (!budget) return;
+      const newJob = structuredClone(budget);
+      newJob.id = 'DOC-JOB-' + Date.now();
+      newJob.kind = 'trabajo';
+      newJob.number = String(4106 + store.documents.filter(d => d.kind === 'trabajo').length);
+      newJob.status = 'En Taller';
+      store.documents.unshift(newJob);
+      saveStore();
+      renderAll();
+      showToast(`Orden de Trabajo #${newJob.number} creada desde el Presupuesto`);
+    }
+
+    function sendCurrentDocToFinance() {
+      saveCurrentDoc();
+      const doc = window._draftDoc;
+      if (!doc) return;
+      const totals = calcDocTotals(doc);
+      const amount = store.exportPrefs.includeIva ? totals.grandTotal : totals.netSubtotal;
+      store.transactions.unshift({
+        id: 'MOV-' + Date.now(),
+        date: doc.date,
+        concept: `${doc.kind === 'trabajo' ? 'Orden' : 'Presupuesto'} #${doc.number} - ${doc.vehicle} (${doc.plate})`,
+        category: 'Servicios Taller',
+        status: 'Completado',
+        type: 'ingreso',
+        amount
+      });
+      saveStore();
+      renderAll();
+      showToast(`Ingreso por ${fmtMoney(amount)} registrado en Finanzas`);
+    }
+
+    // ==================== VISTA PREVIA E IMPRESIÓN PDF OFICIAL SERF LTDA. ====================
+    function openPrintPreviewFromEditor() {
+      const doc = collectEditorHeaderFields();
+      if (!doc) return;
+      currentPreviewDoc = structuredClone(doc);
+      document.getElementById('preview-toggle-prices').checked = document.getElementById('opt-include-prices').checked;
+      document.getElementById('preview-toggle-iva').checked = document.getElementById('opt-include-iva').checked;
+      showPrintModal();
+    }
+
+    function quickPrintDoc(docId) {
+      const doc = store.documents.find(d => d.id === docId);
+      if (!doc) return;
+      currentPreviewDoc = structuredClone(doc);
+      document.getElementById('preview-toggle-prices').checked = store.exportPrefs.includePrices;
+      document.getElementById('preview-toggle-iva').checked = store.exportPrefs.includeIva;
+      showPrintModal();
+    }
+
+    function showPrintModal() {
+      renderPrintDocumentSheet();
+      const wrap = document.getElementById('print-modal-wrapper');
+      wrap.classList.remove('hidden');
+      wrap.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closePrintPreview() {
+      const wrap = document.getElementById('print-modal-wrapper');
+      wrap.classList.add('hidden');
+      wrap.classList.remove('flex');
+    }
+
+    function renderPrintDocumentSheet() {
+      const doc = currentPreviewDoc;
+      if (!doc) return;
+
+      const showPrices = document.getElementById('preview-toggle-prices').checked;
+      const showIva = document.getElementById('preview-toggle-iva').checked;
+      const sec = getDocSections(doc);
+      const totals = calcDocTotals(doc);
+      const docTitle = doc.kind === 'trabajo' ? 'ORDEN DE TRABAJO' : 'PRESUPUESTO';
+      const activeUser = getActiveUser();
+
+      const logoHtml = store.customLogo
+        ? `<img src="${store.customLogo}" alt="SERF Ltda." class="w-40 h-auto object-contain" />`
+        : `<div class="w-44">${OFFICIAL_SERF_LOGO_SVG}</div>`;
+
+      // Filas de Repuestos
+      const partsRows = (doc.parts || []).filter(p => p.name.trim()).map(p => {
+        const lineTotal = (Number(p.qty) || 0) * (Number(p.price) || 0);
+        return `
+          <tr class="border-b border-gray-300">
+            <td class="py-1.5 px-2.5 text-left">${p.name}</td>
+            <td class="py-1.5 px-2.5 text-center font-semibold">${p.qty}</td>
+            ${showPrices ? `
+              <td class="py-1.5 px-2.5 text-right whitespace-nowrap">${fmtMoney(p.price)}</td>
+              <td class="py-1.5 px-2.5 text-right font-semibold whitespace-nowrap">${fmtMoney(lineTotal)}</td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      // Filas de Mecánica
+      const mecanicaRows = (doc.mecanica || []).filter(m => m.task.trim()).map(m => {
+        const lineTotal = Number(m.price ?? ((Number(m.hours) || 0) * (Number(m.rate) || 0))) || 0;
+        return `
+          <tr class="border-b border-gray-300">
+            <td class="py-1.5 px-2.5 text-left">${m.task}</td>
+            ${showPrices ? `
+              <td class="py-1.5 px-2.5 text-right font-semibold whitespace-nowrap">${fmtMoney(lineTotal)}</td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      // Filas de Chapa
+      const chapaRows = (doc.chapa || []).filter(c => c.task.trim()).map(c => {
+        const lineTotal = (Number(c.hours) || 0) * (Number(c.rate) || 0);
+        return `
+          <tr class="border-b border-gray-300">
+            <td class="py-1.5 px-2.5 text-left">${c.task}</td>
+            <td class="py-1.5 px-2.5 text-center font-semibold">${c.hours}</td>
+            ${showPrices ? `
+              <td class="py-1.5 px-2.5 text-right whitespace-nowrap">${fmtMoney(c.rate)}</td>
+              <td class="py-1.5 px-2.5 text-right font-semibold whitespace-nowrap">${fmtMoney(lineTotal)}</td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      // Filas de Pintura
+      const pinturaRows = (doc.pintura || []).filter(p => p.piece.trim()).map(p => {
+        return `
+          <tr class="border-b border-gray-300">
+            <td class="py-1.5 px-2.5 text-left">${p.piece}</td>
+            <td class="py-1.5 px-2.5 text-center text-gray-700">${p.type || 'Completo'}</td>
+            ${showPrices ? `
+              <td class="py-1.5 px-2.5 text-right font-semibold whitespace-nowrap">${fmtMoney(p.price)}</td>
+            ` : ''}
+          </tr>
+        `;
+      }).join('');
+
+      // Bloque Económico Final (solo si showPrices está activado)
+      const financialSummaryHtml = showPrices ? `
+        <div class="mt-5 flex justify-end">
+          <div class="w-full sm:w-80 border border-gray-400 rounded-md overflow-hidden text-xs">
+            ${sec.parts ? `
+            <div class="flex justify-between px-3 py-1.5 border-b border-gray-300">
+              <span>Subtotal Repuestos:</span>
+              <span class="font-semibold">${fmtMoney(totals.partsSubtotal)}</span>
+            </div>` : ''}
+            ${sec.mecanica ? `
+            <div class="flex justify-between px-3 py-1.5 border-b border-gray-300">
+              <span>Subtotal Mecánica:</span>
+              <span class="font-semibold">${fmtMoney(totals.mecanicaSubtotal)}</span>
+            </div>` : ''}
+            ${sec.chapa ? `
+            <div class="flex justify-between px-3 py-1.5 border-b border-gray-300">
+              <span>Subtotal Chapa (${totals.totalHours} hs):</span>
+              <span class="font-semibold">${fmtMoney(totals.chapaSubtotal)}</span>
+            </div>` : ''}
+            ${sec.pintura ? `
+            <div class="flex justify-between px-3 py-1.5 border-b border-gray-300">
+              <span>Subtotal Pintura:</span>
+              <span class="font-semibold">${fmtMoney(totals.pinturaSubtotal)}</span>
+            </div>` : ''}
+            <div class="flex justify-between px-3 py-1.5 bg-gray-100 font-bold border-b border-gray-300">
+              <span>SUBTOTAL NETO:</span>
+              <span>${fmtMoney(totals.netSubtotal)}</span>
+            </div>
+            ${showIva ? `
+              <div class="flex justify-between px-3 py-1.5 border-b border-gray-300">
+                <span>IVA (${totals.ivaRate}%):</span>
+                <span class="font-semibold">${fmtMoney(totals.ivaAmount)}</span>
+              </div>
+              <div class="flex justify-between px-3 py-2 bg-[#054225] text-white font-extrabold text-sm">
+                <span>TOTAL (IVA INCLUIDO):</span>
+                <span>${fmtMoney(totals.grandTotal)}</span>
+              </div>
+            ` : `
+              <div class="px-3 py-1.5 bg-amber-50 text-amber-900 font-semibold text-[11px] text-right">
+                * Valores expresados SIN IVA
+              </div>
+            `}
+          </div>
+        </div>
+      ` : '';
+
+      const partsSectionHtml = sec.parts ? `
+        <!-- REPUESTOS NECESARIOS -->
+        <div class="mt-4">
+          <div class="bg-[#054225] text-white font-bold text-[11px] uppercase tracking-wider px-3 py-1">
+            Repuestos Necesarios
+          </div>
+          <table class="w-full border-collapse border border-gray-400 text-xs">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-400 font-bold">
+                <th class="py-1.5 px-2.5 text-left">Repuesto</th>
+                <th class="py-1.5 px-2.5 text-center w-24">Cantidad</th>
+                ${showPrices ? `
+                  <th class="py-1.5 px-2.5 text-right w-28">Precio Unit.</th>
+                  <th class="py-1.5 px-2.5 text-right w-28">Subtotal</th>
+                ` : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${partsRows || `<tr><td colspan="${showPrices ? 4 : 2}" class="py-2 px-2.5 text-gray-500 italic">Sin repuestos listados</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      const mecanicaSectionHtml = sec.mecanica ? `
+        <!-- TRABAJOS DE MECÁNICA -->
+        <div class="mt-4">
+          <div class="bg-[#054225] text-white font-bold text-[11px] uppercase tracking-wider px-3 py-1">
+            Trabajos de Mecánica
+          </div>
+          <table class="w-full border-collapse border border-gray-400 text-xs">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-400 font-bold">
+                <th class="py-1.5 px-2.5 text-left">Mecánica</th>
+                ${showPrices ? `
+                  <th class="py-1.5 px-2.5 text-right w-36">Costo Mano de Obra</th>
+                ` : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${mecanicaRows || `<tr><td colspan="${showPrices ? 2 : 1}" class="py-2 px-2.5 text-gray-500 italic">Sin trabajos de mecánica listados</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      const chapaSectionHtml = sec.chapa ? `
+        <!-- TRABAJOS DE CHAPA -->
+        <div class="mt-4">
+          <div class="bg-[#054225] text-white font-bold text-[11px] uppercase tracking-wider px-3 py-1">
+            Trabajos de Chapa
+          </div>
+          <table class="w-full border-collapse border border-gray-400 text-xs">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-400 font-bold">
+                <th class="py-1.5 px-2.5 text-left">Chapa</th>
+                <th class="py-1.5 px-2.5 text-center w-24">Horas</th>
+                ${showPrices ? `
+                  <th class="py-1.5 px-2.5 text-right w-28">Valor / Hora</th>
+                  <th class="py-1.5 px-2.5 text-right w-28">Subtotal</th>
+                ` : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${chapaRows || `<tr><td colspan="${showPrices ? 4 : 2}" class="py-2 px-2.5 text-gray-500 italic">Sin trabajos de chapa listados</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      const pinturaSectionHtml = sec.pintura ? `
+        <!-- TRABAJOS DE PINTURA -->
+        <div class="mt-4">
+          <div class="bg-[#054225] text-white font-bold text-[11px] uppercase tracking-wider px-3 py-1">
+            Trabajos de Pintura
+          </div>
+          <table class="w-full border-collapse border border-gray-400 text-xs">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-400 font-bold">
+                <th class="py-1.5 px-2.5 text-left">Pintura</th>
+                <th class="py-1.5 px-2.5 text-center w-36">Detalle</th>
+                ${showPrices ? `<th class="py-1.5 px-2.5 text-right w-28">Importe</th>` : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${pinturaRows || `<tr><td colspan="${showPrices ? 3 : 2}" class="py-2 px-2.5 text-gray-500 italic">Sin trabajos de pintura listados</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      ` : '';
+
+      document.getElementById('print-document-sheet').innerHTML = `
+        <!-- MEMBRETE OFICIAL TALLERES SERF LTDA. -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#054225]">
+          <div class="flex items-center gap-4">
+            ${logoHtml}
+            <div class="text-[11px] leading-relaxed text-gray-800">
+              <div class="font-extrabold text-sm text-[#054225] tracking-wide">TALLER INTEGRAL AUTOMOTRIZ</div>
+              <div>Fundado en 1979 por Enrique Spinoglio y Ricardo Fork</div>
+              <div class="font-semibold">Dirección técnica: ${activeUser.name}</div>
+              <div class="font-semibold text-[#054225]">Taller de apoyo BSE N.º 6062 y Privadas</div>
+              <div>Marcelino Bertheloth 1610/12 • Teléfono: 2203 0891</div>
+              <div>Celulares: 099 951 965 / 099 976 819 • talleresserf@hotmail.com</div>
+            </div>
+          </div>
+
+          <div class="text-left sm:text-right">
+            <div class="inline-block bg-[#054225] text-white font-extrabold text-sm px-3 py-1 rounded">
+              ${docTitle} N.º ${doc.number}
+            </div>
+            <div class="text-xs font-semibold text-gray-700 mt-1">Fecha: ${doc.date}</div>
+          </div>
+        </div>
+
+        <!-- DATOS DEL SINIESTRO -->
+        <div class="mt-4">
+          <div class="bg-[#054225] text-white font-bold text-[11px] uppercase tracking-wider px-3 py-1">
+            Datos del Siniestro
+          </div>
+          <table class="w-full border-collapse border border-gray-400 text-xs">
+            <tbody>
+              <tr class="border-b border-gray-300">
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 w-36 border-r border-gray-300">Aseguradora:</td>
+                <td class="py-1.5 px-2.5 border-r border-gray-300 font-semibold">${doc.insurer || '—'}</td>
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 w-36 border-r border-gray-300">N.º de siniestro:</td>
+                <td class="py-1.5 px-2.5 font-semibold">${doc.claimNum || '—'}</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 border-r border-gray-300">Asegurado:</td>
+                <td colspan="3" class="py-1.5 px-2.5 font-semibold">${doc.insuredName || '—'}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- DATOS DEL VEHÍCULO -->
+        <div class="mt-3">
+          <div class="bg-[#054225] text-white font-bold text-[11px] uppercase tracking-wider px-3 py-1">
+            Datos del Vehículo
+          </div>
+          <table class="w-full border-collapse border border-gray-400 text-xs">
+            <tbody>
+              <tr class="border-b border-gray-300">
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 w-36 border-r border-gray-300">Vehículo:</td>
+                <td class="py-1.5 px-2.5 border-r border-gray-300 font-semibold">${doc.vehicle || '—'}</td>
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 w-36 border-r border-gray-300">Matrícula:</td>
+                <td class="py-1.5 px-2.5 font-bold">${doc.plate || '—'}</td>
+              </tr>
+              <tr class="border-b border-gray-300">
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 border-r border-gray-300">N.º de chasis:</td>
+                <td class="py-1.5 px-2.5 border-r border-gray-300">${doc.chassis || '—'}</td>
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 border-r border-gray-300">Kilometraje:</td>
+                <td class="py-1.5 px-2.5">${doc.km || '—'}</td>
+              </tr>
+              <tr>
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 border-r border-gray-300">N.º de póliza:</td>
+                <td class="py-1.5 px-2.5 border-r border-gray-300">${doc.policy || '—'}</td>
+                <td class="py-1.5 px-2.5 font-bold bg-gray-100 border-r border-gray-300">Fecha siniestro / Tel:</td>
+                <td class="py-1.5 px-2.5">${doc.claimDate || '—'} ${doc.phone ? ' • ' + doc.phone : ''}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        ${partsSectionHtml}
+        ${mecanicaSectionHtml}
+        ${chapaSectionHtml}
+        ${pinturaSectionHtml}
+
+        <!-- RESUMEN DE HORAS Y TOTALES -->
+        <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-gray-300 pt-2">
+          <div class="font-extrabold text-sm text-[#054225]">
+            ${docTitle} N.º ${doc.number} ${sec.chapa ? `&nbsp;•&nbsp; Total Horas Chapa: ${totals.totalHours} hs` : ''}
+          </div>
+        </div>
+
+        ${financialSummaryHtml}
+
+        <!-- FIRMAS OFICIALES -->
+        <div class="mt-10 pt-4 grid grid-cols-2 gap-10 text-center text-[11px] text-gray-700">
+          <div>
+            <div class="border-t border-gray-600 pt-1.5 font-semibold">Firma y sello del responsable técnico</div>
+            <div class="text-[10px] text-gray-500">Talleres SERF Ltda.</div>
+          </div>
+          <div>
+            <div class="border-t border-gray-600 pt-1.5 font-semibold">Conformidad del cliente (firma, aclaración y fecha)</div>
+          </div>
+        </div>
+
+        <!-- PIE DE PÁGINA OFICIAL -->
+        <div class="mt-6 pt-2 border-t border-gray-300 text-center text-[10px] text-gray-600">
+          Talleres SERF Ltda. • Marcelino Bertheloth 1610/12 • Tel. 2203 0891 • talleresserf@hotmail.com
+        </div>
+      </div>
+    `;
+  }
+
+  // ==================== VISTAS SECUNDARIAS (RESUMEN, CONSULTAS, CLIENTES, FINANZAS) ====================
+  function renderSecondaryViews() {
+    const budgets = store.documents.filter(d => d.kind === 'presupuesto');
+    const jobs = store.documents.filter(d => d.kind === 'trabajo');
+    const totalHours = jobs.reduce((acc, j) => acc + calcDocTotals(j).totalHours, 0);
+
+    document.getElementById('res-kpi-budgets').textContent = budgets.length;
+    document.getElementById('res-kpi-jobs').textContent = jobs.length;
+    document.getElementById('res-kpi-hours').textContent = `${totalHours} hs`;
+    document.getElementById('badge-consultas').textContent = store.consultas.length;
+
+    // Consultas
+    document.getElementById('consultas-list').innerHTML = store.consultas.map(c => `
+      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold text-serf-green bg-emerald-50 px-2.5 py-0.5 rounded-full">${c.insurer} • ${c.plate}</span>
+          <h3 class="font-bold text-serf-ink mt-1">${c.client} — ${c.vehicle}</h3>
+          <p class="text-xs text-serf-muted mt-0.5">${c.detail}</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="convertConsultaToBudget('${c.id}')" class="px-3.5 py-2 rounded-xl bg-serf-gold hover:bg-serf-goldHover text-serf-ink text-xs font-bold">
+            Crear Presupuesto
+          </button>
+          <button onclick="deleteConsulta('${c.id}')" class="px-3 py-2 rounded-xl border border-serf-border text-xs text-serf-muted hover:text-serf-ink">
+            Archivar
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    // Clientes
+    document.getElementById('clientes-grid').innerHTML = store.clients.map(cl => `
+      <div class="p-4 border border-serf-border rounded-xl hover:border-serf-green/40 transition-all">
+        <p class="font-bold text-serf-ink">${cl.name}</p>
+        <p class="text-xs text-serf-muted mt-1">${cl.fleet}</p>
+        <p class="text-xs font-semibold text-serf-green mt-3">${cl.note}</p>
+      </div>
+    `).join('');
+  }
+
+  function convertConsultaToBudget(conId) {
+    const con = store.consultas.find(c => c.id === conId);
+    if (!con) return;
+    const nextNum = store.documents.filter(d => d.kind === 'presupuesto').length + 1;
+    const newDoc = {
+      id: 'DOC-' + Date.now(),
+      kind: 'presupuesto',
+      number: String(nextNum),
+      date: getTodayStr(),
+      status: 'Pendiente',
+      ivaRate: 22,
+      insurer: con.insurer,
+      claimNum: '',
+      insuredName: con.client.toUpperCase(),
+      vehicle: con.vehicle,
+      plate: con.plate.toUpperCase(),
+      km: '',
+      chassis: '',
+      policy: '',
+      claimDate: '',
+      phone: '',
+      parts: [{ name: '', qty: 1, price: 0 }],
+      mecanica: [{ task: '', price: 0 }],
+      chapa: [{ task: con.detail, hours: 4, rate: 1450 }],
+      pintura: [{ piece: '', type: 'Completo', price: 0 }]
+    };
+    store.documents.unshift(newDoc);
+    saveStore();
+    renderAll();
+    openDocEditor('presupuesto', newDoc.id);
+    showToast('Presupuesto iniciado desde la consulta');
+  }
+
+  function deleteConsulta(id) {
+    store.consultas = store.consultas.filter(c => c.id !== id);
+    saveStore();
+    renderSecondaryViews();
+    showToast('Consulta archivada');
+  }
+
+  function openConsultaModal() {
+    document.getElementById('consulta-modal').classList.remove('hidden');
+    document.getElementById('consulta-modal').classList.add('flex');
+  }
+
+  function closeConsultaModal() {
+    document.getElementById('consulta-modal').classList.add('hidden');
+    document.getElementById('consulta-modal').classList.remove('flex');
+  }
+
+  function saveNewConsulta(e) {
+    e.preventDefault();
+    store.consultas.unshift({
+      id: 'CON-' + Date.now(),
+      client: document.getElementById('con-client').value.trim(),
+      vehicle: document.getElementById('con-vehicle').value.trim(),
+      plate: document.getElementById('con-plate').value.trim().toUpperCase(),
+      insurer: document.getElementById('con-insurer').value.trim(),
+      detail: document.getElementById('con-detail').value.trim()
+    });
+    e.target.reset();
+    saveStore();
+    closeConsultaModal();
+    renderSecondaryViews();
+    showToast('Consulta registrada');
+  }
+
+  function openClientModal() {
+    document.getElementById('client-modal').classList.remove('hidden');
+    document.getElementById('client-modal').classList.add('flex');
+  }
+
+  function closeClientModal() {
+    document.getElementById('client-modal').classList.add('hidden');
+    document.getElementById('client-modal').classList.remove('flex');
+  }
+
+  function saveNewClient(e) {
+    e.preventDefault();
+    store.clients.unshift({
+      id: 'CLI-' + Date.now(),
+      name: document.getElementById('cli-name').value.trim(),
+      fleet: document.getElementById('cli-fleet').value.trim(),
+      note: document.getElementById('cli-note').value.trim()
+    });
+    e.target.reset();
+    saveStore();
+    closeClientModal();
+    renderSecondaryViews();
+    showToast('Cliente agregado');
+  }
+
+  // ==================== FINANZAS ====================
+  function renderFinanceView() {
+    const inc = store.transactions.filter(t => t.type === 'ingreso').reduce((a, b) => a + (Number(b.amount) || 0), 0);
+    const exp = store.transactions.filter(t => t.type === 'gasto').reduce((a, b) => a + (Number(b.amount) || 0), 0);
+    const bal = inc - exp;
+    const pendItems = store.transactions.filter(t => t.status === 'Pendiente');
+    const pendSum = pendItems.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+
+    document.getElementById('kpi-ingresos').textContent = fmtMoney(inc);
+    document.getElementById('kpi-gastos').textContent = fmtMoney(exp);
+    document.getElementById('kpi-balance').textContent = fmtMoney(bal);
+    document.getElementById('res-kpi-balance').textContent = fmtMoney(bal);
+    document.getElementById('kpi-pendiente').textContent = fmtMoney(pendSum);
+    document.getElementById('kpi-pendiente-count').textContent = `${pendItems.length} pendiente(s) de cobro`;
+
+    document.getElementById('transactions-tbody').innerHTML = store.transactions.map(t => {
+      const isInc = t.type === 'ingreso';
+      const badge = t.status === 'Completado'
+        ? 'bg-emerald-100 text-emerald-800'
+        : t.status === 'Pendiente'
+        ? 'bg-amber-100 text-amber-800'
+        : 'bg-teal-100 text-teal-800';
+
+      return `
+        <tr class="hover:bg-serf-bg/70">
+          <td class="py-3.5 px-6 text-serf-muted whitespace-nowrap">${t.date}</td>
+          <td class="py-3.5 px-4 font-semibold text-serf-ink">${t.concept}</td>
+          <td class="py-3.5 px-4 text-serf-muted">${t.category}</td>
+          <td class="py-3.5 px-4">
+            <button onclick="cycleTransactionStatus('${t.id}')" class="px-2.5 py-1 rounded-full text-xs font-semibold ${badge}">
+              ${t.status}
+            </button>
+          </td>
+          <td class="py-3.5 px-4 text-right font-bold ${isInc ? 'text-emerald-700' : 'text-rose-600'} whitespace-nowrap">
+            ${isInc ? '+' : '-'}${fmtMoney(t.amount)}
+          </td>
+          <td class="py-3.5 px-6 text-right">
+            <button onclick="deleteTransaction('${t.id}')" class="p-1 text-serf-muted hover:text-rose-600">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function cycleTransactionStatus(id) {
+    const states = ['Completado', 'Pendiente', 'Procesado'];
+    const item = store.transactions.find(t => t.id === id);
+    if (!item) return;
+    item.status = states[(states.indexOf(item.status) + 1) % states.length];
+    saveStore();
+    renderFinanceView();
+    lucide.createIcons();
+  }
+
+  function deleteTransaction(id) {
+    store.transactions = store.transactions.filter(t => t.id !== id);
+    saveStore();
+    renderFinanceView();
+    lucide.createIcons();
+  }
+
+  function openMovementModal() {
+    document.getElementById('movement-modal').classList.remove('hidden');
+    document.getElementById('movement-modal').classList.add('flex');
+  }
+
+  function closeMovementModal() {
+    document.getElementById('movement-modal').classList.add('hidden');
+    document.getElementById('movement-modal').classList.remove('flex');
+  }
+
+  function saveNewMovement(e) {
+    e.preventDefault();
+    const type = document.querySelector('input[name="mov-type"]:checked').value;
+    store.transactions.unshift({
+      id: 'MOV-' + Date.now(),
+      date: getTodayStr(),
+      concept: document.getElementById('mov-concept').value.trim(),
+      category: document.getElementById('mov-category').value,
+      status: 'Completado',
+      type,
+      amount: Number(document.getElementById('mov-amount').value)
+    });
+    e.target.reset();
+    saveStore();
+    closeMovementModal();
+    renderFinanceView();
+    lucide.createIcons();
+    showToast('Movimiento registrado');
+  }
+
+  function exportFinanceCSV() {
+    const lines = [
+      'Fecha,Concepto,Categoria,Tipo,Estado,Monto',
+      ...store.transactions.map(t => `"${t.date}","${t.concept}","${t.category}","${t.type}","${t.status}",${t.amount}`)
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'SERF_Ltda_Finanzas.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ==================== MODAL CONFIGURACIÓN / USUARIOS / LOGO ====================
+  function openSettingsModal(tab = 'profile') {
+    renderUsersModalList();
+    const keyInput = document.getElementById('settings-gemini-key');
+    if (keyInput) keyInput.value = store.geminiApiKey || '';
+    switchSettingsTab(tab);
+    document.getElementById('settings-modal').classList.remove('hidden');
+    document.getElementById('settings-modal').classList.add('flex');
+    lucide.createIcons();
+  }
+
+  function closeSettingsModal() {
+    document.getElementById('settings-modal').classList.add('hidden');
+    document.getElementById('settings-modal').classList.remove('flex');
+  }
+
+  function switchSettingsTab(tab) {
+    ['profile', 'logo', 'system'].forEach(t => {
+      document.getElementById(`settings-panel-${t}`).classList.toggle('hidden', t !== tab);
+      document.getElementById(`stab-${t}`).className = t === tab
+        ? 'px-3.5 py-2 text-xs font-bold rounded-t-xl bg-white text-serf-green border-t border-x border-serf-border'
+        : 'px-3.5 py-2 text-xs font-semibold rounded-t-xl text-serf-muted hover:text-serf-ink';
+    });
+  }
+
+  function renderUsersModalList() {
+    const active = getActiveUser();
+    document.getElementById('users-switcher-list').innerHTML = store.users.map(u => `
+      <button type="button" onclick="selectActiveUser('${u.id}')" class="p-3 rounded-xl border text-left transition-all ${u.id === active.id ? 'border-serf-green bg-emerald-50/70' : 'border-serf-border hover:bg-gray-50'}">
+        <p class="text-xs font-bold text-serf-ink truncate">${u.name}</p>
+        <p class="text-[11px] text-serf-muted truncate">${u.role}</p>
+      </button>
+    `).join('');
+    document.getElementById('edit-user-name').value = active.name;
+    document.getElementById('edit-user-role').value = active.role;
+  }
+
+  function selectActiveUser(id) {
+    store.activeUserId = id;
+    saveStore();
+    renderUserUI();
+    renderUsersModalList();
+    showToast(`Usuario activo: ${getActiveUser().name}`);
+  }
+
+  function saveActiveUserProfile(e) {
+    e.preventDefault();
+    const u = getActiveUser();
+    u.name = document.getElementById('edit-user-name').value.trim();
+    u.role = document.getElementById('edit-user-role').value;
+    saveStore();
+    renderUserUI();
+    renderUsersModalList();
+    showToast('Perfil actualizado');
+  }
+
+  function createNewUser() {
+    const id = 'usr-' + Date.now();
+    store.users.push({ id, name: 'Nuevo Técnico', role: 'Jefe de Chapa y Pintura', color: '#10B981' });
+    store.activeUserId = id;
+    saveStore();
+    renderUserUI();
+    renderUsersModalList();
+  }
+
+  function handleCustomLogoUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      store.customLogo = ev.target.result;
+      saveStore();
+      renderSidebarLogo();
+      showToast('Logotipo actualizado');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function resetLogoDefault() {
+    store.customLogo = null;
+    saveStore();
+    renderSidebarLogo();
+    showToast('Logotipo oficial SERF Ltda. restaurado');
+  }
+
+  function exportBackupJSON() {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'SERF_Ltda_Respaldo.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function resetAllDemoData() {
+    localStorage.removeItem(STORAGE_KEY);
+    store = structuredClone(DEFAULT_STATE);
+    saveStore();
+    renderSidebarLogo();
+    renderAll();
+    closeSettingsModal();
+    showToast('Datos iniciales restaurados');
+  }
+
+  function toggleMobileSidebar(show) {
+    document.getElementById('sidebar').classList.toggle('-translate-x-full', !show);
+    document.getElementById('sidebar-backdrop').classList.toggle('hidden', !show);
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = msg;
+    t.classList.remove('hidden');
+    t.classList.add('flex');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.add('hidden');
+      t.classList.remove('flex');
+    }, 2800);
+  }
+</script>
+  <!-- ==================== SINCRONIZACIÓN CON SUPABASE ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-serf-green">
+    <form id="login-form" class="bg-white rounded-2xl w-full max-w-sm p-6 space-y-3 shadow-2xl">
+      <h2 class="text-lg font-bold text-serf-ink">SERF Ltda. — Ingresar</h2>
+      <input id="login-email" type="email" required autocomplete="username" placeholder="Correo" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+      <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Contraseña" class="w-full px-3 py-2 text-sm border border-serf-border rounded-xl" />
+      <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-serf-gold text-serf-ink text-sm font-bold">Entrar</button>
+      <p id="login-error" class="text-xs text-rose-600"></p>
+    </form>
+  </div>
+  <div id="sync-bar" class="no-print fixed bottom-20 lg:bottom-3 left-3 z-40 hidden items-center gap-2 bg-white border border-serf-border rounded-full shadow px-3 py-1.5 text-[11px] font-semibold text-serf-ink">
+    <span id="sync-status">Conectando...</span>
+    <button type="button" id="logout-btn" class="text-serf-green underline">Salir</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // >>>>>>>>>> COMPLETAR CON LOS DATOS DE TU PROYECTO <<<<<<<<<<
+    const SUPABASE_URL = 'https://bfkicafjuytclkillwpe.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_EwOs1BOXvRWJT8CFqIBgXw_rEHsLWpB'; // Solo la "publishable". NUNCA la "secret".
+
+    const TABLE = 'registros';
+    const COLLECTIONS = ['documents', 'stock', 'consultas', 'clients', 'transactions', 'users'];
+    const BASE_KEY = 'serf_sync_base::' + SUPABASE_URL;
+
+    let db = null;
+    let session = null;
+    let queue = Promise.resolve();
+    let pushTimer = null;
+
+    // JSON con claves ordenadas, para comparar (Supabase puede devolverlas en otro orden)
+    function stable(v) {
+      if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+      if (v && typeof v === 'object') {
+        return '{' + Object.keys(v).filter(k => v[k] !== undefined).sort()
+          .map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}';
+      }
+      return JSON.stringify(v) ?? 'null';
+    }
+
+    // Convierte el estado en { "coleccion/id": "json" }
+    function snapshot(state) {
+      const out = {};
+      COLLECTIONS.forEach(c => (state[c] || []).forEach(item => { out[c + '/' + item.id] = stable(item); }));
+      if (state.customLogo) out['config/logo'] = stable({ customLogo: state.customLogo });
+      return out;
+    }
+
+    function loadBase() {
+      try { return JSON.parse(localStorage.getItem(BASE_KEY)); } catch (e) { return null; }
+    }
+    function saveBase(base) { localStorage.setItem(BASE_KEY, JSON.stringify(base)); }
+
+    function splitKey(key) {
+      const i = key.indexOf('/');
+      return { coleccion: key.slice(0, i), id: key.slice(i + 1) };
+    }
+
+    function setStatus(text) { document.getElementById('sync-status').textContent = text; }
+
+    async function fetchRemote() {
+      const out = {};
+      for (let from = 0; ; from += 500) {
+        const { data, error } = await db.from(TABLE).select('coleccion,id,data')
+          .order('coleccion').order('id').range(from, from + 499);
+        if (error) throw error;
+        data.forEach(r => { out[r.coleccion + '/' + r.id] = stable(r.data); });
+        if (data.length < 500) return out;
+      }
+    }
+
+    // Sube solo lo que cambió en este dispositivo desde la última sincronización
+    async function push() {
+      const base = loadBase();
+      if (!base) return;
+      const local = snapshot(store);
+
+      const changed = Object.keys(local).filter(k => local[k] !== base[k]);
+      for (let i = 0; i < changed.length; i += 100) {
+        const rows = changed.slice(i, i + 100).map(k => ({ ...splitKey(k), data: JSON.parse(local[k]) }));
+        const { error } = await db.from(TABLE).upsert(rows, { onConflict: 'coleccion,id' });
+        if (error) throw error;
+      }
+      for (const k of Object.keys(base).filter(k => !(k in local))) {
+        const { coleccion, id } = splitKey(k);
+        const { error } = await db.from(TABLE).delete().eq('coleccion', coleccion).eq('id', id);
+        if (error) throw error;
+      }
+      saveBase(local);
+    }
+
+    // Baja lo de la nube sin pisar lo que todavía no se subió
+    async function pull() {
+      const remote = await fetchRemote();
+      const base = loadBase();
+      const local = snapshot(store);
+      const merged = { ...remote };
+
+      if (!base) {
+        // Primera vez en este dispositivo: manda la nube; se suman los datos locales que no estén
+        const defaults = snapshot(DEFAULT_STATE);
+        const cloudEmpty = Object.keys(remote).length === 0;
+        Object.keys(local).forEach(k => {
+          if (!(k in remote) && (cloudEmpty || local[k] !== defaults[k])) merged[k] = local[k];
+        });
+      } else {
+        new Set([...Object.keys(local), ...Object.keys(base)]).forEach(k => {
+          if (local[k] === base[k]) return;         // sin cambios locales: queda lo remoto
+          if (k in local) merged[k] = local[k];     // alta o edición pendiente
+          else delete merged[k];                    // borrado pendiente
+        });
+      }
+
+      saveBase(remote);
+      if (stable(merged) !== stable(local)) applySnapshot(merged);
+    }
+
+    function applySnapshot(snap) {
+      const next = {};
+      COLLECTIONS.forEach(c => { next[c] = []; });
+      let logo = null;
+      Object.entries(snap).forEach(([k, json]) => {
+        const { coleccion } = splitKey(k);
+        const value = JSON.parse(json);
+        if (coleccion === 'config') logo = value.customLogo;
+        else if (next[coleccion]) next[coleccion].push(value);
+      });
+      const num = x => Number(String(x.id).match(/\d+$/)?.[0] || 0);
+      COLLECTIONS.forEach(c => {
+        next[c].sort((a, b) => c === 'users' ? num(a) - num(b) : num(b) - num(a));
+        store[c] = next[c];
+      });
+      if (!store.users.length) store.users = structuredClone(DEFAULT_STATE.users);
+      store.customLogo = logo;
+      saveLocal();
+      renderSidebarLogo();
+      renderAll();
+    }
+
+    // Las operaciones van en fila para que no se crucen
+    function run(task) {
+      queue = queue.then(async () => {
+        if (!session) return;
+        try {
+          setStatus('Sincronizando...');
+          await task();
+          setStatus('Sincronizado');
+        } catch (e) {
+          console.error(e);
+          setStatus(navigator.onLine ? 'Error al sincronizar' : 'Sin conexión (guardado local)');
+        }
+      });
+      return queue;
+    }
+    const syncAll = () => run(async () => { await pull(); await push(); });
+
+    // Cada vez que la app guarda, además se sube a Supabase
+    const saveLocal = saveStore;
+    saveStore = function () {
+      saveLocal();
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(() => run(push), 800);
+    };
+
+    // Antes este botón borraba los datos; con la nube compartida solo vuelve a descargarlos
+    resetAllDemoData = function () {
+      if (!confirm('Se vuelve a descargar todo desde la nube. Los cambios sin sincronizar se pierden. ¿Continuar?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(BASE_KEY);
+      location.reload();
+    };
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          [...COLLECTIONS].forEach(c => {
+            const ids = new Set(store[c].map(x => x.id));
+            const incoming = data[c] || [];
+            store[c] = [...incoming, ...store[c].filter(x => !incoming.some(y => y.id === x.id))];
+          });
+          if (data.customLogo) store.customLogo = data.customLogo;
+          saveStore();
+          renderSidebarLogo();
+          renderAll();
+          showToast('Respaldo importado');
+        } catch (e) {
+          showToast('El archivo no es un respaldo válido');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    async function startSession(newSession) {
+      // Solo entran los usuarios autorizados en la tabla "miembros"
+      const { data, error } = await db.from('miembros').select('user_id').eq('user_id', newSession.user.id);
+      const message = document.getElementById('login-error');
+      if (error && navigator.onLine) { message.textContent = 'Error de base de datos: ' + error.message; return; }
+      if (!error && !data.length) {
+        message.textContent = 'Este usuario no está autorizado.';
+        await db.auth.signOut();
+        return;
+      }
+      session = newSession;
+      document.getElementById('login-screen').classList.replace('flex', 'hidden');
+      document.getElementById('sync-bar').classList.replace('hidden', 'flex');
+      await syncAll();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const message = document.getElementById('login-error');
+      if (SUPABASE_URL.includes('TU-PROYECTO') || SUPABASE_KEY.includes('PEGAR_AQUI')) {
+        message.textContent = 'Falta completar SUPABASE_URL y SUPABASE_KEY en index.html.';
+        return;
+      }
+      if (!window.supabase) { message.textContent = 'No se pudo cargar Supabase. Revisá la conexión.'; return; }
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      document.getElementById('login-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        message.textContent = '';
+        const { data, error } = await db.auth.signInWithPassword({
+          email: document.getElementById('login-email').value.trim(),
+          password: document.getElementById('login-pass').value
+        });
+        if (error) { message.textContent = 'Correo o contraseña incorrectos.'; return; }
+        await startSession(data.session);
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        await syncAll();
+        const base = loadBase();
+        if (!base || stable(base) !== stable(snapshot(store))) {
+          showToast('Hay cambios sin subir. Conectate a internet antes de salir.');
+          return;
+        }
+        await db.auth.signOut();
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(BASE_KEY);
+        location.reload();
+      });
+
+      const { data } = await db.auth.getSession();
+      if (data.session) await startSession(data.session);
+
+      setInterval(() => { if (!document.hidden) syncAll(); }, 20000);
+      window.addEventListener('online', syncAll);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) syncAll(); });
+    });
+  </script>
+</body>
+</html>
